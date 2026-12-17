@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Vigi — a little space for you",
+  "short_name": "Vigi",
+  "description": "A private little space to plan, write and keep things safe.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f9fc",
+  "theme_color": "#f6f9fc",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
