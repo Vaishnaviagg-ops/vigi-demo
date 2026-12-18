@@ -23,6 +23,6 @@ The local preview on your computer is not accessible to a phone automatically. T
 
 - Diary entries, small documents, drafts, and saved prompts are encrypted with AES-GCM in browser storage, using a key derived from your password with PBKDF2. Your recovery key can restore access and should be kept private and offline.
 - The data exists only in this browser profile. Clearing browser data or losing both the password and recovery key can make it unrecoverable. Export encrypted backups and keep a separate copy; do not rely on this preview as the only copy of important documents.
-- Vigi’s assistant and business nook use small, built-in example responses. They are not connected to an AI service and are not professional advice.
-- Social drafts are only stored locally. No social network is connected, and approving a draft does not publish it.
+- Vigi’s assistant can run a small WebLLM model directly in the browser through WebGPU. It has no paid API key and the model download happens only when the first AI chat is used. If WebGPU or the model CDN is unavailable, Vigi provides a clearly labelled starter reply instead.
+- Social posts, reels, stories, likes, comments, shares and reports work locally in the browser. No Instagram, Facebook or YouTube account is connected. Cross-device social sharing and account moderation require a secure backend.
 - The preview intentionally does not store third-party passwords or support private chats, multi-device accounts, payment plans, or cloud recovery.

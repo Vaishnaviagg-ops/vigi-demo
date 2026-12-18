@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "vigi-shell-v4";
+const CACHE_NAME = "vigi-shell-v5";
 const APP_SHELL = ["./", "./index.html", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -15,17 +15,21 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    fetch(event.request).then(response => {
       if (response.ok && url.pathname.startsWith(new URL(self.registration.scope).pathname)) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
       return response;
-    }))
+    }).catch(() => caches.match(event.request))
   );
 });

@@ -209,6 +209,36 @@
     .secure-banner strong { color: #537561; }
     .secure-banner svg { width: 17px; height: 17px; flex: 0 0 auto; }
     .mobile-nav { display: none; }
+    .update-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; margin: -12px 0 18px; padding: 11px 13px; border: 1px solid #b9d7f0; border-radius: 11px; color: #557792; background: #edf6fd; font-size: 10px; }
+    .update-banner.show { display: flex; }
+    .stories { display: flex; gap: 12px; overflow-x: auto; margin-bottom: 14px; padding: 2px 1px 8px; scrollbar-width: none; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { min-width: 64px; border: 0; background: transparent; text-align: center; cursor: pointer; }
+    .story-ring { display: grid; width: 58px; height: 58px; place-items: center; margin: 0 auto 6px; border: 2px solid #77afe1; border-radius: 50%; background: #fff; }
+    .story-avatar { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #82b5e3, #edabd0); font-size: 12px; font-weight: 850; }
+    .story-name { display: block; max-width: 64px; overflow: hidden; color: #697987; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .social-composer { display: grid; gap: 10px; }
+    .social-composer-row { display: flex; align-items: center; gap: 8px; }
+    .social-composer select { min-width: 92px; height: 38px; padding: 0 9px; border: 1px solid #e3eaf0; border-radius: 9px; color: #607284; background: #fbfdff; font-size: 10px; }
+    .media-picker { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 0 10px; border: 1px solid #e3eaf0; border-radius: 9px; color: #718294; background: white; font-size: 10px; cursor: pointer; }
+    .media-picker input { display: none; }
+    .social-post { padding: 0; overflow: hidden; }
+    .social-post-head { display: flex; align-items: center; gap: 9px; padding: 12px 14px; }
+    .social-post-head .feed-avatar { border-radius: 50%; }
+    .social-post-meta { min-width: 0; flex: 1; }
+    .social-post-media { position: relative; display: grid; min-height: 210px; place-items: center; overflow: hidden; background: linear-gradient(145deg, #dcecf8, #f7e7ef); }
+    .social-post-media img, .social-post-media video { width: 100%; max-height: 520px; object-fit: cover; }
+    .reel-badge, .story-badge { position: absolute; top: 10px; right: 10px; padding: 5px 8px; border-radius: 99px; color: white; background: rgb(44 55 66 / 72%); font-size: 8px; font-weight: 800; }
+    .social-post-copy { padding: 11px 14px 13px; }
+    .social-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .social-action { min-height: 34px; border: 0; border-radius: 8px; color: #7d8b98; background: #f7fafc; font-size: 10px; cursor: pointer; }
+    .social-action:hover, .social-action.active { color: #507faa; background: #edf5fc; }
+    .social-caption { color: #617180; font-size: 11px; line-height: 1.65; }
+    .comment-list { display: grid; gap: 5px; margin-top: 8px; }
+    .comment { padding: 7px 9px; border-radius: 8px; color: #6f7e8a; background: #f7f9fb; font-size: 9px; line-height: 1.5; }
+    .comment strong { color: #4c6071; }
+    .comment-form { display: flex; gap: 6px; margin-top: 8px; }
+    .comment-form input { min-width: 0; flex: 1; height: 34px; padding: 0 9px; border: 1px solid #e5ebf0; border-radius: 8px; outline: none; font-size: 9px; }
 
     @media (max-width: 980px) {
       .app-shell { grid-template-columns: 200px minmax(0, 1fr); }
@@ -276,7 +306,7 @@
       <p class="nav-label">Your space</p>
       <nav class="nav-group" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="m3 9 7-6 7 6v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Home</button>
-        <button class="nav-item" data-view="assistant"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>AI companion<span class="nav-count">demo</span></button>
+        <button class="nav-item" data-view="assistant"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>AI companion<span class="nav-count">free</span></button>
         <button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 8h7m-7 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Social space</button>
         <button class="nav-item" data-view="business"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="11" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6m-10 4.5h14m-8 0v2h2v-2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>Business nook</button>
       </nav>
@@ -297,6 +327,7 @@
         <div class="greeting-stack"><div class="greeting-small" id="todayGreeting">A little space for you</div><div class="top-greeting" id="topGreeting">Good to see you</div></div>
         <div class="top-actions"><span class="date-chip" id="dateChip"></span><button class="quiet-button hidden" id="installButton">Install app</button><button class="quiet-button" id="inviteButton">Invite a friend</button><button class="quiet-button" id="lockTop">Lock <span aria-hidden="true">⌑</span></button></div>
       </header>
+      <div class="update-banner" id="updateBanner"><span>A fresh Vigi update is ready.</span><button class="quiet-button" id="updateButton" type="button">Update now</button></div>
 
       <section class="view active" id="view-home">
         <div class="welcome-card">
@@ -316,18 +347,33 @@
       </section>
 
       <section class="view" id="view-assistant">
-        <div class="page-heading"><div><p class="eyebrow">A friendly little helper</p><h1>AI companion</h1><p class="subheading">Brainstorm, write, plan, or just untangle a thought.</p></div><span class="local-tag">Local preview</span></div>
+        <div class="page-heading"><div><p class="eyebrow">A friendly little helper</p><h1>AI companion</h1><p class="subheading">Brainstorm, write, plan, or just untangle a thought.</p></div><span class="local-tag">On-device AI</span></div>
         <div class="two-column">
-          <div><div class="card chat-shell"><div class="chat-messages" id="chatMessages"></div><form class="chat-input" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="700" placeholder="What’s on your mind?" aria-label="Message Vigi"><button class="primary" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button></form></div><p class="chat-footnote">Friendly starter replies run on this device; no message is sent to an AI service. Your chats stay in this browser session.</p><div class="suggestions"><button class="suggestion" data-prompt="Help me brainstorm a creative idea">Brainstorm an idea</button><button class="suggestion" data-prompt="Help me make a simple plan for today">Plan my day</button><button class="suggestion" data-prompt="Help me write a friendly social post">Write a post</button></div></div>
+          <div><div class="card chat-shell"><div class="chat-messages" id="chatMessages"></div><form class="chat-input" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="700" placeholder="What’s on your mind?" aria-label="Message Vigi"><button class="primary" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button></form></div><p class="chat-footnote">When supported by your browser, Vigi downloads a small AI model and runs it on this device. No paid API is required. The first download may take a few minutes.</p><div class="suggestions"><button class="suggestion" data-prompt="Help me brainstorm a creative idea">Brainstorm an idea</button><button class="suggestion" data-prompt="Help me make a simple plan for today">Plan my day</button><button class="suggestion" data-prompt="Help me write a friendly social post">Write a post</button></div></div>
           <aside class="side-column"><div class="plan-card"><h3>A little more room?</h3><p>This free preview is intentionally small. An upgraded plan could add a real AI connection, more messages and helpful tools. Payments aren’t enabled in this prototype.</p><span class="limited-badge" id="aiUsage">5 messages a day</span></div><div class="side-note"><strong>Your thoughts are yours.</strong><p>This demo doesn’t send chats to a server. Don’t enter passwords, payment details, or sensitive personal information.</p></div></aside>
         </div>
       </section>
 
       <section class="view" id="view-social">
-        <div class="page-heading"><div><p class="eyebrow">Share when you’re ready</p><h1>Social space</h1><p class="subheading">Draft ideas here and approve them before you post anywhere.</p></div><span class="local-tag">Nothing auto-posts</span></div>
+        <div class="page-heading"><div><p class="eyebrow">Your people, your moments</p><h1>Social space</h1><p class="subheading">Share posts, reels and stories on this device. Likes, comments and shares feel familiar.</p></div><span class="local-tag">Local social demo</span></div>
         <div class="two-column">
-          <div><form class="card composer" id="postForm"><div class="panel-head"><span class="panel-title">What would you like to share?</span><span class="local-tag">Private preview</span></div><textarea id="postInput" maxlength="500" placeholder="A thought, a little update, something you made…" aria-label="Write a post"></textarea><div class="composer-bottom"><span class="char-count"><span id="postCount">0</span>/500</span><button class="primary" type="submit">Save draft <span aria-hidden="true">↗</span></button></div></form><div class="feed" id="postFeed"></div></div>
-          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">Connect a platform</span></div><div style="display:grid;gap:8px"><div class="social-account"><span class="platform-dot">ig</span><div><div class="social-name">Instagram</div><div class="social-status">Not connected</div></div></div><div class="social-account"><span class="platform-dot">f</span><div><div class="social-name">Facebook</div><div class="social-status">Not connected</div></div></div><div class="social-account"><span class="platform-dot">yt</span><div><div class="social-name">YouTube</div><div class="social-status">Not connected</div></div></div></div><p class="chat-footnote">Secure connections need each platform’s official authorization. This preview never asks for or stores your social passwords.</p></div><div class="side-note"><strong>Your say, every time.</strong><p>Approve a draft to mark it ready. It stays here; actual posting and social-account access are not connected in this preview.</p></div></aside>
+          <div>
+            <div class="stories" id="storyStrip" aria-label="Stories"></div>
+            <form class="card composer social-composer" id="postForm">
+              <div class="panel-head"><span class="panel-title">Create something</span><span class="limited-badge" id="socialModerationStatus">Community rules on</span></div>
+              <div class="social-composer-row">
+                <select id="postType" aria-label="Post type"><option value="post">Post</option><option value="reel">Reel</option><option value="story">Story</option></select>
+                <label class="media-picker">Photo / video <input id="postMedia" type="file" accept="image/*,video/*"></label>
+              </div>
+              <textarea id="postInput" maxlength="500" placeholder="Write a caption, share a moment, start a conversation…" aria-label="Write a post"></textarea>
+              <div class="composer-bottom"><span class="char-count"><span id="postCount">0</span>/500</span><button class="primary" type="submit">Share <span aria-hidden="true">↗</span></button></div>
+            </form>
+            <div class="feed" id="postFeed"></div>
+          </div>
+          <aside class="side-column">
+            <div class="card panel"><div class="panel-head"><span class="panel-title">Community safety</span><span aria-hidden="true">♡</span></div><p class="chat-footnote" style="margin:0">Posts are checked before they appear. Illegal, abusive or adult-explicit content is blocked. Three violations can pause social sharing on this device.</p></div>
+            <div class="side-note"><strong>Local social world.</strong><p>This demo has feeds, stories, reels, likes, comments and shares, but it is not connected to Instagram or other real accounts. Cross-device posting needs a secure backend.</p></div>
+          </aside>
         </div>
       </section>
 
