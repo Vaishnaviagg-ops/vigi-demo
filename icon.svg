@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="20" fill="#6ea9e8"/>
-  <path d="m15 32 12 12 23-25" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <defs>
+    <linearGradient id="pink" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eda0bd"/>
+      <stop offset=".65" stop-color="#c87c9f"/>
+      <stop offset="1" stop-color="#91b7d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="#fff9fb"/>
+  <path d="M32 7c6 0 9 7 7 12 5-3 12 0 12 7 0 5-5 8-10 8 5 2 6 9 1 12-4 3-8 0-10-4-1 5-7 8-11 5-5-4-3-10 1-13-5 0-9-5-6-10 2-5 8-5 12-2-2-6 0-15 4-15Z" fill="url(#pink)" opacity=".96"/>
+  <path d="m22 31 7 7 14-16" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
 </svg>

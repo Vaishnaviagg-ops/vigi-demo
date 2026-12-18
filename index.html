@@ -11,12 +11,12 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f9fc;
+      --paper: #fff8fb;
       --white: #fff;
       --ink: #263545;
       --muted: #82909d;
-      --line: #e8edf2;
-      --blue: #6ea9e8;
+      --line: #f0dfe6;
+      --blue: #e88eaf;
       --blue-dark: #4c87c8;
       --blue-wash: #edf5fd;
       --pink: #f1a9c5;
@@ -209,6 +209,54 @@
     .secure-banner strong { color: #537561; }
     .secure-banner svg { width: 17px; height: 17px; flex: 0 0 auto; }
     .mobile-nav { display: none; }
+    body { font-size: 16px; }
+    .sidebar { background: #fffafd; border-right-color: #efdde5; }
+    .nav-item { min-height: 46px; font-size: 14px; }
+    .nav-item.active { color: #bd6d8e; background: #fdeef4; }
+    .nav-label { font-size: 10px; }
+    .topbar { min-height: 54px; }
+    .greeting-small { font-size: 12px; }
+    .top-greeting { font-size: 18px; }
+    .date-chip { font-size: 12px; }
+    .quiet-button { min-height: 38px; font-size: 12px; }
+    .primary, .secondary { min-height: 44px; font-size: 13px; }
+    .subheading, .chat-footnote, .side-note p { font-size: 12px; }
+    .quick-title { font-size: 13px; }
+    .quick-caption { font-size: 10px; }
+    .panel-title { font-size: 14px; }
+    .activity-name, .feed-author, .entry-title { font-size: 12px; }
+    .activity-date, .feed-time, .entry-date { font-size: 10px; }
+    .chat-bubble, .feed-body, .entry-text, .social-caption { font-size: 13px; }
+    .suggestion, .tiny-button, .social-action { font-size: 11px; }
+    .field label, .chat-meta { font-size: 11px; }
+    .field input, .field textarea, .composer textarea, .chat-input input { font-size: 14px; }
+    .logo-mark { background: linear-gradient(145deg, #df86a7, #a5c8ef); border-radius: 14px; box-shadow: 0 8px 18px #df86a72c; }
+    .logo { font-size: 21px; }
+    .profile-card { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid #efdde5; border-radius: 16px; background: linear-gradient(120deg,#fff,#fff4f8); }
+    .profile-avatar { position: relative; display: grid; width: 76px; height: 76px; flex: 0 0 auto; place-items: center; border: 3px solid #fff; border-radius: 50%; color: #fff; background: linear-gradient(145deg,#df86a7,#8fb7dc); box-shadow: 0 0 0 2px #df86a7; font-size: 25px; font-weight: 850; }
+    .profile-avatar::after { position:absolute; right:2px; bottom:2px; width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:#79b98e;content:""; }
+    .profile-main { min-width: 0; flex: 1; }
+    .profile-name-row { display: flex; align-items: center; gap: 8px; }
+    .profile-name-row h1 { font-size: 22px; }
+    .verified { display:grid;width:18px;height:18px;place-items:center;border-radius:50%;color:#fff;background:#82acd1;font-size:10px;font-weight:900; }
+    .profile-username { margin-top:3px;color:#8e7d86;font-size:12px; }
+    .profile-stats { display:flex;gap:22px;margin-top:12px; }
+    .profile-stat { font-size:12px;color:#7d6f76; }
+    .profile-stat strong { display:block;color:#3e3940;font-size:16px; }
+    .profile-actions { display:flex;gap:8px;margin-left:auto; }
+    .profile-feed-tools { display:flex;justify-content:space-between;gap:10px;margin:14px 0; }
+    .icon-action { display:grid;width:42px;height:42px;place-items:center;border:1px solid #efdde5;border-radius:12px;color:#9b7e8a;background:#fff;cursor:pointer; }
+    .icon-action:hover { color:#bd6d8e;background:#fff4f8; }
+    .search-box { width:min(280px,55%);height:42px;padding:0 13px;border:1px solid #efdde5;border-radius:12px;outline:none;color:#4f4650;background:#fff;font-size:13px; }
+    .notification-dot { position:absolute;top:7px;right:7px;width:7px;height:7px;border:2px solid #fff;border-radius:50%;background:#df86a7; }
+    .icon-wrap { position:relative; }
+    .story-modal { position:fixed;z-index:60;inset:0;display:none;place-items:center;padding:18px;background:rgb(47 36 43 / 76%);backdrop-filter:blur(12px); }
+    .story-modal.show { display:grid; }
+    .story-viewer { position:relative;width:min(390px,100%);height:min(680px,86vh);overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#edafc4,#a9c3df); }
+    .story-viewer::after { position:absolute;inset:48% 8% 8%;border-radius:16px;background:linear-gradient(transparent,#6e3d5630);content:""; }
+    .story-viewer-meta { position:absolute;z-index:2;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:9px;color:#fff; }
+    .story-viewer-close { margin-left:auto;border:0;color:#fff;background:none;font-size:22px;cursor:pointer; }
+    .story-viewer-caption { position:absolute;z-index:2;right:20px;bottom:24px;left:20px;color:#fff;font-size:16px;line-height:1.6;text-shadow:0 2px 12px #0002; }
     .update-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; margin: -12px 0 18px; padding: 11px 13px; border: 1px solid #b9d7f0; border-radius: 11px; color: #557792; background: #edf6fd; font-size: 10px; }
     .update-banner.show { display: flex; }
     .stories { display: flex; gap: 12px; overflow-x: auto; margin-bottom: 14px; padding: 2px 1px 8px; scrollbar-width: none; }
@@ -260,8 +308,8 @@
       .top-actions { margin-left: auto; }
       .date-chip { display: none; }
       .mobile-nav {
-        position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5, 1fr);
-        padding: 7px 4px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(14px);
+        position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(6, 1fr);
+        padding: 7px 2px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(14px);
       }
       .mobile-nav .nav-item { min-height: 49px; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 1px; border-radius: 9px; font-size: 8px; }
       .mobile-nav .nav-icon svg { width: 17px; height: 17px; }
@@ -289,6 +337,14 @@
       .side-column { grid-template-columns: 1fr; }
       .panel { padding: 15px; }
       .auth-card { padding: 26px 22px; }
+      .profile-card { align-items:flex-start;flex-wrap:wrap;padding:14px; }
+      .profile-avatar { width:66px;height:66px;font-size:21px; }
+      .profile-main { width:calc(100% - 82px); }
+      .profile-name-row h1 { font-size:19px; }
+      .profile-stats { gap:12px; }
+      .profile-actions { width:100%;margin:2px 0 0 82px; }
+      .profile-feed-tools { align-items:center; }
+      .search-box { width:58%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -307,13 +363,14 @@
       <nav class="nav-group" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="m3 9 7-6 7 6v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Home</button>
         <button class="nav-item" data-view="assistant"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>AI companion<span class="nav-count">free</span></button>
-        <button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 8h7m-7 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Social space</button>
+        <button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 8h7m-7 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Social hub</button>
+        <button class="nav-item" data-view="reels"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="m8 7 5 3-5 3V7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>Reels</button>
         <button class="nav-item" data-view="business"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="11" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6m-10 4.5h14m-8 0v2h2v-2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>Business nook</button>
       </nav>
       <p class="nav-label" style="margin-top:24px">Keep close</p>
       <nav class="nav-group" aria-label="Personal tools">
         <button class="nav-item" data-view="diary"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3.5h10a1 1 0 0 1 1 1v12l-6-3-6 3v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7h6m-6 3h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>My diary<span class="nav-count" id="diaryCount">0</span></button>
-        <button class="nav-item" data-view="vault"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5m-3.5 3v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Safe &amp; sound<span class="nav-count" id="docCount">0</span></button>
+        <button class="nav-item" data-view="vault"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5m-3.5 3v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Security<span class="nav-count" id="docCount">0</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-card"><strong><span style="color:#76a789">✳</span> Private by design</strong><p>Your notes are encrypted on this device. No cloud account is connected.</p></div>
@@ -330,19 +387,34 @@
       <div class="update-banner" id="updateBanner"><span>A fresh Vigi update is ready.</span><button class="quiet-button" id="updateButton" type="button">Update now</button></div>
 
       <section class="view active" id="view-home">
-        <div class="welcome-card">
-          <div class="welcome-copy"><p class="eyebrow">A fresh little start</p><h1 id="welcomeTitle">Your space, your pace.</h1><p>A calm place to gather your thoughts, plan something lovely, and keep the important bits close.</p><button class="primary" data-go="assistant">Say hi to Vigi <span aria-hidden="true">↗</span></button></div>
-          <div class="welcome-art" aria-hidden="true"><div class="welcome-orbit"></div><div class="welcome-star">✳</div><div class="welcome-cloud"></div></div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">V</div>
+          <div class="profile-main">
+            <div class="profile-name-row"><h1 id="profileName">Your name</h1><span class="verified" title="Vigi profile">✓</span></div>
+            <div class="profile-username" id="profileUsername">@yourname · Vigi a little space for you</div>
+            <div class="profile-stats">
+              <div class="profile-stat"><strong id="profilePosts">0</strong>Posts</div>
+              <div class="profile-stat"><strong id="profileFollowers">128</strong>Followers</div>
+              <div class="profile-stat"><strong id="profileFollowing">64</strong>Following</div>
+            </div>
+          </div>
+          <div class="profile-actions"><button class="quiet-button" id="refreshApp" type="button">Refresh</button><label class="quiet-button" for="profileAvatarInput" style="cursor:pointer">Change photo</label><input id="profileAvatarInput" type="file" accept="image/*" hidden></div>
         </div>
-        <div class="quick-grid">
-          <button class="quick-card" data-go="assistant"><span class="quick-icon tint-blue"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span><span class="quick-title">A thought?</span><span class="quick-caption">Talk it out with Vigi</span></span></button>
-          <button class="quick-card" data-go="diary"><span class="quick-icon tint-pink"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3h10a1 1 0 0 1 1 1v12l-6-3-6 3V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4"/></svg></span><span><span class="quick-title">Write a little</span><span class="quick-caption">Your diary is just yours</span></span></button>
-          <button class="quick-card" data-go="social"><span class="quick-icon tint-green"><svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14v9H3zM6 3v5m8-5v5M5.5 11h3m3 0h3m-9 2h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="quick-title">Plan a post</span><span class="quick-caption">Review before you share</span></span></button>
-          <button class="quick-card" data-go="vault"><span class="quick-icon tint-yellow"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8" width="13" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8m-3.5 3v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span><span class="quick-title">Tuck it away</span><span class="quick-caption">A safer spot for your files</span></span></button>
+        <div class="profile-feed-tools">
+          <input class="search-box" id="homeSearch" type="search" placeholder="Search Vigi, people or posts">
+          <div style="display:flex;gap:8px">
+            <button class="icon-wrap icon-action" id="openNotifications" type="button" aria-label="Notifications"><span class="notification-dot"></span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 17h.01M4.5 14h11l-1.5-2V8a4 4 0 0 0-8 0v4l-1.5 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 14.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.4"/></svg></button>
+            <button class="icon-action" data-go="social" type="button" aria-label="Create post">＋</button>
+            <button class="icon-action" data-go="assistant" type="button" aria-label="Ask Vigi">✦</button>
+          </div>
         </div>
+        <div class="stories" id="homeStories" aria-label="Profile stories"></div>
         <div class="dash-grid">
-          <section class="card panel"><div class="panel-head"><span class="panel-title">Your little corner</span><button class="panel-link" data-go="diary">Open diary ↗</button></div><div class="activity-list" id="activityList"></div></section>
-          <section class="card panel"><div class="panel-head"><span class="panel-title">A small reminder</span><span aria-hidden="true">✿</span></div><div class="tip-card"><div class="tip-label">Today’s thought</div><p>“You don’t have to do it all today. Just begin where you are.”</p></div></section>
+          <section class="card panel"><div class="panel-head"><span class="panel-title">My moments</span><button class="panel-link" data-go="social">Create a moment ↗</button></div><div id="homeFeed" class="feed"></div></section>
+          <aside class="side-column">
+            <section class="card panel"><div class="panel-head"><span class="panel-title">Vigi notifications</span></div><div id="notificationList" class="activity-list"><div class="activity-empty">No new notifications.</div></div></section>
+            <section class="card panel"><div class="panel-head"><span class="panel-title">A small reminder</span></div><div class="tip-card"><div class="tip-label">Today’s thought</div><p id="homeThought">“You don’t have to do it all today. Just begin where you are.”</p></div></section>
+          </aside>
         </div>
       </section>
 
@@ -377,6 +449,11 @@
         </div>
       </section>
 
+      <section class="view" id="view-reels">
+        <div class="page-heading"><div><p class="eyebrow">Watch a little, share a little</p><h1>Reels</h1><p class="subheading">Short moments from your Vigi world.</p></div><span class="local-tag">Local reels</span></div>
+        <div id="reelsFeed" class="feed"></div>
+      </section>
+
       <section class="view" id="view-business">
         <div class="page-heading"><div><p class="eyebrow">For your next good idea</p><h1>Business nook</h1><p class="subheading">A small, local starter guide for thinking through a business question.</p></div><span class="limited-badge" id="businessUsage">3 tips a day</span></div>
         <div class="two-column">
@@ -396,7 +473,7 @@
       </section>
 
       <section class="view" id="view-vault">
-        <div class="page-heading"><div><p class="eyebrow">Keep the important bits close</p><h1>Safe &amp; sound</h1><p class="subheading">Notes and small files are encrypted on this device before they’re stored.</p></div><span class="local-tag">Encrypted here</span></div>
+        <div class="page-heading"><div><p class="eyebrow">Keep the important bits close</p><h1>Security</h1><p class="subheading">Notes and small files are encrypted on this device before they’re stored.</p></div><span class="local-tag">Encrypted here</span></div>
         <div class="secure-banner"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.5-2.5 6.4-6 7.9-3.5-1.5-6-4.4-6-7.9V5l6-2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.3 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>No passwords for other sites.</strong><br>Store non-sensitive notes and documents, but never save bank details, recovery phrases, or other website passwords in this prototype. Keep your Vigi recovery key somewhere private and offline.</div></div>
         <div class="two-column" style="margin-top:16px">
           <form class="card journal-editor" id="docForm"><div class="panel-head"><span class="panel-title">Tuck a file away</span><span class="local-tag">Up to 1 MB</span></div><div class="field" style="margin:0"><label for="docFile">Choose a document</label><input id="docFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.csv,.md" style="padding:10px;font-size:10px"></div><p class="chat-footnote">Small files only; storage space depends on your browser. The browser may keep a local copy. Don’t use this as your only backup.</p><button class="primary" type="submit">Save encrypted file</button></form>
@@ -410,9 +487,16 @@
       <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="m3 9 7-6 7 6v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Home</button>
       <button class="nav-item" data-view="assistant"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3"/></svg></span>Vigi</button>
       <button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4"/></svg></span>Social</button>
+      <button class="nav-item" data-view="reels"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="m8 7 5 3-5 3V7Z" stroke="currentColor" stroke-width="1.4"/></svg></span>Reels</button>
       <button class="nav-item" data-view="diary"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3.5h10a1 1 0 0 1 1 1v12l-6-3-6 3v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4"/></svg></span>Diary</button>
-      <button class="nav-item" data-view="vault"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg></span>Vault</button>
+      <button class="nav-item" data-view="vault"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg></span>Security</button>
     </nav>
+  </div>
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Story viewer">
+    <div class="story-viewer">
+      <div class="story-viewer-meta"><div class="feed-avatar" id="storyViewerAvatar">V</div><strong id="storyViewerName">Vigi</strong><button class="story-viewer-close" id="closeStory" type="button" aria-label="Close story">×</button></div>
+      <div class="story-viewer-caption" id="storyViewerCaption"></div>
+    </div>
   </div>
   <div id="toast" role="status" aria-live="polite" style="position:fixed;z-index:50;right:18px;bottom:18px;max-width:min(360px,calc(100% - 36px));padding:12px 15px;border:1px solid #dfe8ef;border-radius:11px;background:white;color:#647484;box-shadow:0 12px 35px #40566b1c;font-size:11px;line-height:1.55;opacity:0;pointer-events:none;transform:translateY(7px);transition:opacity .2s,transform .2s"></div>
   <script src="app.js"></script>

@@ -27,6 +27,10 @@
     docs: [],
     trash: [],
     posts: [],
+    profile: { bio: "A little space for you", followers: 128, following: 64, avatar: "" },
+    notifications: [
+      { id: "welcome", text: "Welcome to Vigi — a little space for you.", date: new Date().toISOString(), read: false }
+    ],
     stories: [
       { id: "sample-1", name: "Aarav", color: "#82b5e3", caption: "A small bright moment.", createdAt: new Date().toISOString() },
       { id: "sample-2", name: "Mira", color: "#e7a6bd", caption: "Today felt a little softer.", createdAt: new Date().toISOString() },
@@ -196,7 +200,7 @@
         <p>Create your private Vigi on this device. Your password protects your diary, notes and files.</p>
         <form id="setupForm">
           <div class="field"><label for="displayName">What should we call you?</label><input id="displayName" maxlength="50" autocomplete="nickname" required placeholder="Your name"></div>
-          <div class="field"><label for="loginId">Choose a sign-in ID</label><input id="loginId" minlength="3" maxlength="32" autocomplete="username" required pattern="[A-Za-z0-9._\\-]+" placeholder="A name you'll remember"><span class="chat-footnote">Only used to identify this local profile; it's not sent to a server.</span></div>
+          <div class="field"><label for="loginId">Choose a username</label><input id="loginId" minlength="3" maxlength="32" autocomplete="username" required pattern="[A-Za-z0-9._\\-]+" placeholder="e.g. vaishnavi"><span class="chat-footnote">This username identifies your local Vigi profile.</span></div>
           <div class="field"><label for="setupPassword">Create a password</label><input id="setupPassword" type="password" minlength="10" autocomplete="new-password" required placeholder="At least 10 characters"></div>
           <div class="field"><label for="setupPasswordAgain">Repeat your password</label><input id="setupPasswordAgain" type="password" minlength="10" autocomplete="new-password" required placeholder="Enter it once more"></div>
           <button class="primary full" type="submit">Create my Vigi <span aria-hidden="true">↗</span></button><p id="message" class="message">${escapeHtml(message)}</p>
@@ -212,7 +216,7 @@
       <h1>Welcome back${profile.name ? `, ${escapeHtml(profile.name)}` : ""}.</h1>
       <p>Your private little space is right where you left it.</p>
       <form id="loginForm">
-        <div class="field"><label for="signInId">Sign-in ID</label><input id="signInId" autocomplete="username" required value="${escapeHtml(profile.loginId || "")}" placeholder="Your local sign-in ID"></div>
+        <div class="field"><label for="signInId">Username</label><input id="signInId" autocomplete="username" required value="${escapeHtml(profile.loginId || "")}" placeholder="Your Vigi username"></div>
         <div class="field"><label for="signInPassword">Password</label><input id="signInPassword" type="password" autocomplete="current-password" required placeholder="Your Vigi password"></div>
         <button class="primary full" type="submit">Unlock my Vigi <span aria-hidden="true">↗</span></button><p id="message" class="message">${escapeHtml(message)}</p>
       </form>
@@ -346,9 +350,21 @@
     $("appShell").classList.remove("hidden");
     $("userName").textContent = account.name || account.loginId;
     $("userAvatar").textContent = (account.name || account.loginId || "V").trim().charAt(0).toUpperCase();
-    $("welcomeTitle").textContent = `${account.name ? `${account.name.split(/\s+/)[0]}'s` : "Your"} space, your pace.`;
+    const profileName = $("profileName");
+    const profileUsername = $("profileUsername");
+    const profileAvatar = $("profileAvatar");
+    if (profileName) profileName.textContent = account.name || "Vigi user";
+    if (profileUsername) profileUsername.textContent = `@${account.loginId} · Vigi a little space for you`;
+    if (profileAvatar) {
+      if (data.profile?.avatar) {
+        profileAvatar.textContent = "";
+        profileAvatar.style.backgroundImage = `url(${data.profile.avatar})`;
+        profileAvatar.style.backgroundSize = "cover";
+        profileAvatar.style.backgroundPosition = "center";
+      } else profileAvatar.textContent = (account.name || account.loginId || "V").trim().charAt(0).toUpperCase();
+    }
     const hour = new Date().getHours();
-    $("topGreeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    $("topGreeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Hello, take a moment" : "Good evening";
     $("dateChip").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
     updateUsageLabels();
     renderAll();
@@ -368,7 +384,7 @@
   function showView(name) {
     document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${name}`));
     document.querySelectorAll("[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === name));
-    const labels = { home: "A little space for you", assistant: "A friendly little helper", social: "Share when you’re ready", business: "For your next good idea", diary: "A page that’s just for you", vault: "Keep the important bits close" };
+    const labels = { home: "A little space for you", assistant: "A friendly little helper", social: "Share when you’re ready", reels: "Short moments", business: "For your next good idea", diary: "A page that’s just for you", vault: "Keep things secure" };
     $("todayGreeting").textContent = labels[name] || labels.home;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -389,6 +405,8 @@
     renderBusiness();
     renderActivity();
     renderChat();
+    renderHome();
+    renderReels();
     $("diaryCount").textContent = data.diary.length;
     $("docCount").textContent = data.docs.length;
     $("trashCount").textContent = data.trash.length ? `(${data.trash.length})` : "";
@@ -406,6 +424,44 @@
       return;
     }
     container.innerHTML = items.map(item => `<button class="activity-row" data-go="${item.view}" style="width:100%;border:0;background:white;text-align:left;cursor:pointer"><i class="activity-dot" style="background:${item.color}"></i><span style="min-width:0;flex:1"><span class="activity-name">${escapeHtml(item.title)}</span><span class="activity-date">${formatDate(item.date)}</span></span><span style="color:#a7b2bb">↗</span></button>`).join("");
+  }
+
+  function renderHome() {
+    if (!account || !data) return;
+    const profilePosts = $("profilePosts");
+    const profileFollowers = $("profileFollowers");
+    const profileFollowing = $("profileFollowing");
+    if (profilePosts) profilePosts.textContent = data.posts.length;
+    if (profileFollowers) profileFollowers.textContent = data.profile?.followers || 128;
+    if (profileFollowing) profileFollowing.textContent = data.profile?.following || 64;
+    const homeFeed = $("homeFeed");
+    if (homeFeed) {
+      const moments = [...data.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8);
+      homeFeed.innerHTML = moments.length
+        ? moments.map(post => `<article class="card social-post"><div class="social-post-head"><div class="feed-avatar">${escapeHtml((account.name || "V").charAt(0).toUpperCase())}</div><div class="social-post-meta"><div class="feed-author">${escapeHtml(account.name || account.loginId)}</div><div class="feed-time">${formatDate(post.createdAt)} · ${escapeHtml(post.type || "post")}</div></div></div>${post.media ? `<div class="social-post-media">${post.media.startsWith("data:video") ? `<video src="${post.media}" controls playsinline></video>` : `<img src="${post.media}" alt="Shared moment">`}</div>` : ""}<div class="social-post-copy"><p class="social-caption">${escapeHtml(post.text)}</p><div class="social-actions"><button class="social-action" data-go="social">♡ ${post.likes || 0}</button><button class="social-action" data-go="social">Comments ${(post.comments || []).length}</button><button class="social-action" data-go="social">Share</button><button class="social-action" data-go="social">Open</button></div></div></article>`).join("")
+        : '<div class="empty-state">Your first moment can start here. Share a post or reel.</div>';
+    }
+    const stories = $("homeStories");
+    if (stories) {
+      stories.innerHTML = `<button class="story" data-go="social"><span class="story-ring"><span class="story-avatar">＋</span></span><span class="story-name">My story</span></button>` +
+        (data.stories || []).map(story => `<button class="story" data-view-story="${story.id}"><span class="story-ring"><span class="story-avatar" style="background:${story.color || "#d98da9"}">${escapeHtml(story.name.charAt(0).toUpperCase())}</span></span><span class="story-name">${escapeHtml(story.name)}</span></button>`).join("");
+    }
+    const notifications = $("notificationList");
+    if (notifications) {
+      const items = data.notifications || [];
+      notifications.innerHTML = items.length
+        ? items.map(item => `<div class="activity-row"><i class="activity-dot"></i><span><span class="activity-name">${escapeHtml(item.text)}</span><span class="activity-date">${formatDate(item.date)}</span></span></div>`).join("")
+        : '<div class="activity-empty">No new notifications.</div>';
+    }
+  }
+
+  function renderReels() {
+    const feed = $("reelsFeed");
+    if (!feed) return;
+    const reels = data.posts.filter(post => post.type === "reel");
+    feed.innerHTML = reels.length
+      ? reels.map(post => `<article class="card social-post"><div class="social-post-head"><div class="feed-avatar">${escapeHtml((account.name || "V").charAt(0).toUpperCase())}</div><div class="social-post-meta"><div class="feed-author">${escapeHtml(account.name || account.loginId)}</div><div class="feed-time">${formatDate(post.createdAt)} · Reel</div></div></div>${post.media ? `<div class="social-post-media">${post.media.startsWith("data:video") ? `<video src="${post.media}" controls playsinline></video>` : `<img src="${post.media}" alt="Reel">`}</div>` : ""}<div class="social-post-copy"><p class="social-caption">${escapeHtml(post.text)}</p><div class="social-actions"><button class="social-action" data-like-post="${post.id}">♡ ${post.likes || 0}</button><button class="social-action" data-focus-comment="${post.id}">Comment</button><button class="social-action" data-share-post="${post.id}">Share</button><button class="social-action" data-report-post="${post.id}">Report</button></div></div></article>`).join("")
+      : '<div class="empty-state">No reels yet. Open Social hub, choose Reel, add a photo or video, then share.</div>';
   }
 
   function renderDiary() {
@@ -746,7 +802,12 @@
     const viewStory = event.target.closest("[data-view-story]");
     if (viewStory) {
       const story = (data.stories || []).find(item => item.id === viewStory.dataset.viewStory);
-      if (story) toast(`${story.name}: ${story.caption}`);
+      if (story) {
+        $("storyViewerName").textContent = story.name;
+        $("storyViewerAvatar").textContent = story.name.charAt(0).toUpperCase();
+        $("storyViewerCaption").textContent = story.caption;
+        $("storyModal").classList.add("show");
+      }
       return;
     }
 
@@ -956,6 +1017,59 @@
 
   $("logoutButton").addEventListener("click", lockApp);
   $("lockTop").addEventListener("click", lockApp);
+  $("profileAvatarInput")?.addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) return toast("Choose a profile photo smaller than 2 MB.");
+    try {
+      const base64 = await toBase64(file);
+      data.profile = data.profile || {};
+      data.profile.avatar = `data:${file.type || "image/jpeg"};base64,${base64}`;
+      await persistData();
+      renderHome();
+      const profileAvatar = $("profileAvatar");
+      if (profileAvatar) {
+        profileAvatar.textContent = "";
+        profileAvatar.style.backgroundImage = `url(${data.profile.avatar})`;
+        profileAvatar.style.backgroundSize = "cover";
+        profileAvatar.style.backgroundPosition = "center";
+      }
+      toast("Profile photo updated.");
+    } catch {
+      toast("The profile photo couldn’t be saved.");
+    }
+  });
+  $("closeStory")?.addEventListener("click", () => $("storyModal").classList.remove("show"));
+  $("storyModal")?.addEventListener("click", event => {
+    if (event.target === $("storyModal")) $("storyModal").classList.remove("show");
+  });
+  $("refreshApp")?.addEventListener("click", () => {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(() => toast("Vigi is refreshed and ready."));
+    else toast("Vigi is refreshed.");
+    setTimeout(() => window.location.reload(), 180);
+  });
+  $("openNotifications")?.addEventListener("click", () => {
+    if (data.notifications) data.notifications.forEach(item => { item.read = true; });
+    persistData();
+    const dot = document.querySelector(".notification-dot");
+    if (dot) dot.style.display = "none";
+    renderHome();
+    toast("Notifications marked as read.");
+  });
+  $("homeSearch")?.addEventListener("input", event => {
+    const query = event.target.value.trim().toLowerCase();
+    const feed = $("homeFeed");
+    if (!feed) return;
+    if (!query) return renderHome();
+    const matches = data.posts.filter(post =>
+      post.text.toLowerCase().includes(query) ||
+      (account.name || "").toLowerCase().includes(query) ||
+      (account.loginId || "").toLowerCase().includes(query)
+    );
+    feed.innerHTML = matches.length
+      ? matches.map(post => `<article class="card feed-card"><div class="feed-author">${escapeHtml(account.name || account.loginId)}</div><p class="feed-body">${escapeHtml(post.text)}</p></article>`).join("")
+      : '<div class="empty-state">No Vigi moments match that search.</div>';
+  });
   $("inviteButton").addEventListener("click", async () => {
     if (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
       return toast("To invite friends, Vigi needs to be hosted online first. Your local preview stays just on this device.");

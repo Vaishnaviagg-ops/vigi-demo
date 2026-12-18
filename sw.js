@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "vigi-shell-v5";
+const CACHE_NAME = "vigi-shell-v6";
 const APP_SHELL = ["./", "./index.html", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
