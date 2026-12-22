@@ -715,22 +715,78 @@
     toast("A small starter prompt is ready. Think of it as a place to begin, not expert advice.");
   });
 
-  $("chatForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const text = $("chatInput").value.trim();
-    if (!text) return;
-    const used = dailyCount(data.assistantUsage || {});
-    if (used >= DAILY_ASSISTANT_LIMIT) return toast("That’s today’s 5 free messages. Your preview limit resets tomorrow.");
-    if (countWords(text) > 100) return toast("For this preview, keep each message to 100 words or fewer.");
-    const messages = JSON.parse(sessionStorage.getItem("vigi.chat") || "[]");
-    messages.push({ from: "you", text });
-    messages.push({ from: "vigi", text: friendlyReply(text) });
+
+$("chatForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const text = $("chatInput").value.trim();
+  if (!text) return;
+
+  const used = dailyCount(data.assistantUsage || {});
+  if (used >= DAILY_ASSISTANT_LIMIT) {
+    return toast("You’ve used today’s 5 free messages. Try again tomorrow.");
+  }
+
+  if (countWords(text) > 100) {
+    return toast("Please keep each message to 100 words or fewer.");
+  }
+
+  const config = window.VIGI_SUPABASE_CONFIG;
+
+  if (!config?.url || !config?.publishableKey) {
+    return toast("VIGI AI configuration is missing.");
+  }
+
+  const messages = JSON.parse(
+    sessionStorage.getItem("vigi.chat") || "[]"
+  );
+
+  messages.push({ from: "you", text });
+  $("chatInput").value = "";
+  sessionStorage.setItem("vigi.chat", JSON.stringify(messages));
+  renderChat();
+
+  try {
+    const response = await fetch(
+      `${config.url}/functions/v1/vigi-ai`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": config.publishableKey
+        },
+        body: JSON.stringify({
+          messages: messages.slice(-20).map(message => ({
+            role: message.from === "you" ? "user" : "assistant",
+            content: message.text
+          }))
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.reply) {
+      throw new Error(result.error || "VIGI AI could not respond.");
+    }
+
+    messages.push({ from: "vigi", text: result.reply });
     sessionStorage.setItem("vigi.chat", JSON.stringify(messages));
-    data.assistantUsage = { day: currentDay(), count: used + 1 };
-    $("chatInput").value = "";
+
+    data.assistantUsage = {
+      day: currentDay(),
+      count: used + 1
+    };
+
     renderChat();
     await persistData();
-  });
+
+  } catch (error) {
+    console.error("VIGI AI error:", error);
+    toast(error.message || "AI connection failed. Please try again.");
+  }
+});
+
 
   $("docForm").addEventListener("submit", async event => {
     event.preventDefault();
