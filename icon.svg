@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="pink" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#eda0bd"/>
-      <stop offset=".65" stop-color="#c87c9f"/>
-      <stop offset="1" stop-color="#91b7d8"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="19" fill="#fff9fb"/>
-  <path d="M32 7c6 0 9 7 7 12 5-3 12 0 12 7 0 5-5 8-10 8 5 2 6 9 1 12-4 3-8 0-10-4-1 5-7 8-11 5-5-4-3-10 1-13-5 0-9-5-6-10 2-5 8-5 12-2-2-6 0-15 4-15Z" fill="url(#pink)" opacity=".96"/>
-  <path d="m22 31 7 7 14-16" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#090a0d"/>
+<circle cx="210" cy="180" r="62" fill="none" stroke="#f4f5f7" stroke-width="28"/>
+<path d="M82 390c8-83 55-128 128-128s120 45 128 128" fill="none" stroke="#f4f5f7" stroke-width="28" stroke-linecap="round"/>
+<path d="M330 125c38 12 57 48 44 82-7 18-21 31-39 37M358 273c43 17 67 51 72 103" fill="none" stroke="#aeb7c4" stroke-width="26" stroke-linecap="round"/>
 </svg>
