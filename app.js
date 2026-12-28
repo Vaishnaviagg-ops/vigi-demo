@@ -5,8 +5,8 @@
   const DATA_KEY = "vigi.data.v1";
   const FORMAT = "vigi-encrypted-backup";
   const MAX_FILE_BYTES = 1024 * 1024;
-  const DAILY_ASSISTANT_LIMIT = 5;
-  const DAILY_BUSINESS_LIMIT = 3;
+  const DAILY_ASSISTANT_LIMIT = Infinity;
+  const DAILY_BUSINESS_LIMIT = Infinity;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const $ = id => document.getElementById(id);
