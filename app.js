@@ -473,15 +473,21 @@
     container.scrollTop = container.scrollHeight;
     updateUsageLabels();
   }
-
-  function updateUsageLabels() {
+function updateUsageLabels() {
     if (!data) return;
-    const assistantLeft = Math.max(0, DAILY_ASSISTANT_LIMIT - dailyCount(data.assistantUsage || {}));
-    const businessLeft = Math.max(0, DAILY_BUSINESS_LIMIT - dailyCount(data.businessUsage || {}));
-    if ($("aiUsage")) $("aiUsage").textContent = `${assistantLeft} of ${DAILY_ASSISTANT_LIMIT} free messages left today`;
-    if ($("businessUsage")) $("businessUsage").textContent = `${businessLeft} of ${DAILY_BUSINESS_LIMIT} tips left today`;
-  }
 
+    if ($("aiUsage")) {
+      $("aiUsage").textContent = "VIGI AI Assistant";
+    }
+
+    if ($("businessUsage")) {
+      const businessLeft = Math.max(
+        0,
+        DAILY_BUSINESS_LIMIT - dailyCount(data.businessUsage || {})
+      );
+      $("businessUsage").textContent = `${businessLeft} of ${DAILY_BUSINESS_LIMIT} tips left today`;
+    }
+  }
   function friendlyReply(prompt) {
     const text = prompt.toLowerCase();
     if (/business|customer|sell|price|market|shop|client|brand/.test(text)) return "That sounds worth exploring. Try starting small: who is this for, what do they need most, and what’s one low-cost way to learn whether your idea helps? Pick one tiny next step, not the whole staircase.";
