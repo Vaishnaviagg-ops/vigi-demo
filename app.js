@@ -466,9 +466,9 @@
     if (!container) return;
     const messages = JSON.parse(sessionStorage.getItem("vigi.chat") || "[]");
     if (!messages.length) {
-      container.innerHTML = '<div class="chat-bubble"><div class="chat-meta">Vigi · local preview</div>Hi! I’m glad you’re here. I can help you brainstorm, write a little something, or turn a big thought into a smaller next step. What’s on your mind?</div>';
+      container.innerHTML = '<div class="chat-bubble"><div class="chat-meta">Vigi AI</div>Hi! I’m glad you’re here. I can help you brainstorm, write a little something, or turn a big thought into a smaller next step. What’s on your mind?</div>';
     } else {
-      container.innerHTML = messages.map(message => `<div class="chat-bubble${message.from === "you" ? " user" : ""}"><div class="chat-meta">${message.from === "you" ? "You" : "Vigi · local preview"}</div>${escapeHtml(message.text)}</div>`).join("");
+      container.innerHTML = messages.map(message => `<div class="chat-bubble${message.from === "you" ? " user" : ""}"><div class="chat-meta">${message.from === "you" ? "You" : "Vigi AI"}</div>${escapeHtml(message.text)}</div>`).join("");
     }
     container.scrollTop = container.scrollHeight;
     updateUsageLabels();
