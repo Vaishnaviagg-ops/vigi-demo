@@ -1,27 +1,39 @@
-# VIGI refreshed project — status and setup
+# VIGI — combined update package
 
-## Included in this package
-- Refreshed black-and-gold visual theme and follower/community logo mark.
-- Home story circles with local image/video story preview.
-- Floating VIGI AI shortcut (opens the existing assistant screen; the assistant is still prototype/local, not a connected AI model).
-- Notification panel UI (local placeholder until realtime backend is connected).
-- Settings for profile display name, local username, language preference, mute preference and logout.
-- Business Hub shortcut to the existing private My Diary.
-- Six-character minimum for new local passwords and recovery password changes.
-- Expanded Supabase SQL schema for profiles, posts, stories, follows, blocks, likes, comments, notifications, business profiles, encrypted diary metadata, preferences, reports and private media storage.
+This package contains the current VIGI project plus the requested UI updates. Upload the contents of this folder to the root of the existing `vigi-demo` GitHub repository (after backing up the current repo).
 
-## Important: what is and is not complete
-The frontend is still a local-first prototype. Local stories, profile edits, settings, diary and files stay encrypted in this browser. They are not yet shared between users.
-The SQL schema is prepared but has NOT been executed in your Supabase project. Creating a Supabase project and copying a publishable key does not create tables or connect the app.
-Cloud authentication, shared feed/story queries, realtime notifications, media uploads, moderation/admin workflows and user migration still require integration and testing after the SQL is applied.
-VIGI AI is not connected to a real AI model. A server-side AI function and provider key are required; never place an AI secret in browser code.
-Do not expose users' passwords to the owner. Supabase Auth must manage credentials.
+## Included in this update
+- The exact supplied silver VIGI logo is used in the app header and sign-in screens; a square icon is included for the installed app.
+- Black/gold dark theme and readable light theme are retained.
+- VIGI AI is removed from the main navigation and opened from the floating AI button. The chat panel has a fixed height and scrolls internally. Daily AI message limit is disabled in the frontend. The Edge Function system prompt identifies the assistant as VIGI AI.
+- Home profile shortcut and local profile photo, username, display name and bio editing. Notification mute preference is available in settings.
+- “Settings & Safety” combines the settings and Safe & Sound content in one navigation section.
+- Home image stories have a pre-save editor for text, colour and size. Saved stories remain local to this browser.
+- Social Hub has Reels, Create Post, Chats and Archive. Instagram, Facebook and YouTube connection setup placeholders are shown.
+- Search has a VIGI username search screen.
+- Business Hub includes local draft record creation for quotations, sales, items, parties and receipts, with WhatsApp share links, plus a My Diary shortcut.
+- Mobile navigation and responsive chat layout are updated.
 
-## One required owner action
-1. Open Supabase Dashboard → SQL Editor → New query.
-2. Open `supabase-schema.sql` from this ZIP, copy the entire file, paste it into the SQL Editor and click Run.
-3. If Supabase reports an error, send the error text or screenshot. Do not repeatedly run partial fragments.
-4. Keep your Supabase database password and secret/service-role key private. The publishable key is intended for frontend use, but it does not grant database admin access.
+## Important limitations — read before publishing
+This is still a local-first static app. Some requested features cannot become real multi-user services from frontend code alone:
+- **VIGI AI:** the app calls the Supabase Edge Function at `/functions/v1/vigi-ai`. The function must be deployed to the existing Supabase project and the server secret `AI_API_KEY` must be set. If the key is missing, AI will return an error. The model provider may be Gemini, but the assistant identity/prompt is VIGI AI. Never put the provider key in `supabase-config.js`.
+- **Search users:** requires a shared VIGI account directory and secure cloud authentication; this package displays the search UI but cannot discover other users yet.
+- **Instagram/Facebook/YouTube:** Connect buttons explain the setup requirement. Actual OAuth publishing requires developer apps, approved API permissions, redirect URLs and backend token handling.
+- **Business Hub:** records are saved locally and can be shared as WhatsApp text. These are not GST-compliant invoice PDFs or cloud-synced business records yet. Connecting external billing software requires its API/OAuth documentation.
+- **Profile/password:** profile photo, username and bio are local. Forgot password uses the existing recovery-key flow. A normal in-session password change is not provided because this app encrypts local data with the original password-derived key.
+- **Stories/posts/diary/files:** remain local to this device. They are not public to other VIGI users and do not sync across devices.
+- **Notifications:** the mute preference is local; realtime cloud notifications require backend integration.
 
-## Publish
-Back up the current GitHub repository first. Upload the files in this folder to the repository root and commit them to update GitHub Pages. This package does not automatically publish to your GitHub account.
+## Deploy steps
+1. Back up the existing GitHub repository.
+2. Upload all files and folders from this package to the repository root, replacing the matching files, and commit the changes.
+3. In Supabase Dashboard → Edge Functions → `vigi-ai`, deploy `supabase/functions/vigi-ai/index.ts`.
+4. In Supabase Edge Function Secrets, set `AI_API_KEY` to your provider key. Optionally set `AI_BASE_URL` and `AI_MODEL` to the provider's currently supported OpenAI-compatible endpoint/model.
+5. Open the GitHub Pages site and hard-refresh (Ctrl+Shift+R). If the browser still shows the old app, clear the site cache/service worker and reload.
+
+Do not run `supabase-schema.sql` blindly. Cloud tables and policies need review and testing before enabling shared accounts, posts, media, notifications or messages.
+
+
+## Logo/cache refresh
+- The supplied silver VIGI logo is used for the app wordmark and the matching V mark is used for the installed app icon.
+- The service-worker cache version has been bumped. After publishing, if an old icon remains, close all VIGI tabs/app windows and reopen the site; on mobile, remove the old home-screen shortcut and install it again if the launcher keeps its cached icon.

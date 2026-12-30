@@ -18,6 +18,19 @@
   let pendingRecoveryKey = null;
   let toastTimer;
   let installPrompt = null;
+  const THEME_KEY = "vigi.theme.v1";
+  function applyTheme(theme) {
+    const selected = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = selected;
+    localStorage.setItem(THEME_KEY, selected);
+    const toggle = $("themeToggle");
+    if (toggle) {
+      toggle.textContent = selected === "dark" ? "☀ Light mode" : "☾ Dark mode";
+      toggle.setAttribute("aria-pressed", selected === "dark" ? "true" : "false");
+    }
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
 
   const emptyData = () => ({
     diary: [],
@@ -27,6 +40,7 @@
     stories: [],
     blocked: [],
     settings: { language: "en", muted: false },
+    businessRecords: [],
     business: [],
     assistantUsage: { day: "", count: 0 },
     businessUsage: { day: "", count: 0 }
@@ -148,7 +162,7 @@
     const savedAccount = localStorage.getItem(ACCOUNT_KEY);
     if (authMode === "recovery") {
       authCard.innerHTML = `
-        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#d6b15e">.</span></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
         <h1>Find your way back.</h1>
         <p>Use your 64-character recovery key to unlock your local account and set a new password.</p>
         <form id="recoveryForm">
@@ -166,7 +180,7 @@
 
     if (authMode === "recovery-confirm") {
       authCard.innerHTML = `
-        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#d6b15e">.</span></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
         <h1>One little key to keep.</h1>
         <p>This is your only recovery key. Save it somewhere private and offline. Anyone with it can unlock this Vigi account.</p>
         <div class="recovery-key" id="recoveryKeyText">${escapeHtml(pendingRecoveryKey || "")}</div>
@@ -184,7 +198,7 @@
     if (!savedAccount || authMode === "setup") {
       authMode = "setup";
       authCard.innerHTML = `
-        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#d6b15e">.</span></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
         <h1>Make a little space.</h1>
         <p>Create your private Vigi on this device. Your password protects your diary, notes and files.</p>
         <form id="setupForm">
@@ -201,7 +215,7 @@
 
     const profile = JSON.parse(savedAccount);
     authCard.innerHTML = `
-      <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#d6b15e">.</span></div>
+      <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
       <h1>Welcome back${profile.name ? `, ${escapeHtml(profile.name)}` : ""}.</h1>
       <p>Your private little space is right where you left it.</p>
       <form id="loginForm">
@@ -209,7 +223,7 @@
         <div class="field"><label for="signInPassword">Password</label><input id="signInPassword" type="password" autocomplete="current-password" required placeholder="Your Vigi password"></div>
         <button class="primary full" type="submit">Unlock my Vigi <span aria-hidden="true">↗</span></button><p id="message" class="message">${escapeHtml(message)}</p>
       </form>
-      <div class="auth-switch"><button class="link-button" id="forgotPassword">I have a recovery key</button></div>
+      <div class="auth-switch"><button class="link-button" id="forgotPassword">Forgot password? Use recovery key</button></div>
       <div class="notice"><strong>Just this device.</strong> Your encrypted data isn't synced or backed up online. Use an encrypted backup if you need another copy.</div>`;
     $("loginForm").addEventListener("submit", login);
     $("forgotPassword").addEventListener("click", () => setAuthMode("recovery"));
@@ -340,9 +354,10 @@
     $("userName").textContent = account.name || account.loginId;
     if ($("settingsName")) $("settingsName").value = account.name || "";
     if ($("settingsUsername")) $("settingsUsername").value = account.loginId || "";
+    if ($("settingsBio")) $("settingsBio").value = account.bio || "";
     if ($("languageSetting")) $("languageSetting").value = data.settings?.language || "en";
     if ($("muteSetting")) $("muteSetting").checked = !!data.settings?.muted;
-    $("userAvatar").textContent = (account.name || account.loginId || "V").trim().charAt(0).toUpperCase();
+    if (account.photo) $("userAvatar").innerHTML = `<img src="${account.photo}" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`; else $("userAvatar").textContent = (account.name || account.loginId || "V").trim().charAt(0).toUpperCase();
     $("welcomeTitle").textContent = `${account.name ? `${account.name.split(/\s+/)[0]}'s` : "Your"} space, your pace.`;
     const hour = new Date().getHours();
     $("topGreeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -365,12 +380,13 @@
   function showView(name) {
     document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${name}`));
     document.querySelectorAll("[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === name));
-    const labels = { home: "Your VIGI space", assistant: "Your VIGI AI workspace", social: "Your VIGI community", business: "Your business workspace", diary: "A page that’s just for you", vault: "Keep the important bits close" };
+    const labels = { home: "Your VIGI space", assistant: "Your VIGI AI workspace", search: "Find VIGI users", settings: "Settings and safety", social: "Your VIGI community", business: "Your business workspace", diary: "A page that’s just for you", vault: "Keep the important bits close" };
     $("todayGreeting").textContent = labels[name] || labels.home;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function navigateTo(name) {
+    if (name === "vault") name = "settings";
     showView(name);
     if (name === "assistant") renderChat();
   }
@@ -385,6 +401,7 @@
     renderPosts();
     renderBusiness();
     renderStories();
+    renderSocialExtras();
     renderActivity();
     renderChat();
     $("diaryCount").textContent = data.diary.length;
@@ -440,40 +457,72 @@
 
   function renderPosts() {
     const feed = $("postFeed");
-    if (!data.posts.length) {
-      feed.innerHTML = '<div class="empty-state">Your drafts will show up here. They are saved locally and never published automatically.</div>';
+    const visiblePosts = [...data.posts].filter(post => !post.archived).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    if (!visiblePosts.length) {
+      feed.innerHTML = '<div class="empty-state">Your posts and drafts will appear here. They stay private on this device until cloud publishing is connected.</div>';
       return;
     }
-    feed.innerHTML = [...data.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(post => `
+    feed.innerHTML = visiblePosts.map(post => `
       <article class="card feed-card">
-        <div class="feed-meta"><div class="feed-avatar">${escapeHtml((account.name || "V").charAt(0).toUpperCase())}</div><div><div class="feed-author">${escapeHtml(account.name || account.loginId)}</div><div class="feed-time">${formatDate(post.createdAt)} · local draft</div></div><span class="limited-badge" style="margin-left:auto">${post.approved ? "Approved here" : "Needs your review"}</span></div>
+        <div class="feed-meta"><div class="feed-avatar">${escapeHtml((account.name || "V").charAt(0).toUpperCase())}</div><div><div class="feed-author">${escapeHtml(account.name || account.loginId)}</div><div class="feed-time">${formatDate(post.createdAt)} · private draft</div></div><span class="limited-badge" style="margin-left:auto">${post.approved ? "Ready" : "Draft"}</span></div>
+        ${post.media ? (post.mediaType && post.mediaType.startsWith("video/") ? `<video class="post-media" controls playsinline src="${post.media}"></video>` : `<img class="post-media" src="${post.media}" alt="Post attachment">`) : ""}
         <p class="feed-body">${escapeHtml(post.text)}</p>
-        <div class="post-actions">${post.approved ? '<span class="chat-footnote" style="margin:5px 0">Marked ready; not published.</span>' : `<button class="tiny-button" data-approve="${post.id}">Approve draft</button>`}<button class="tiny-button danger" data-delete="posts" data-id="${post.id}">Remove</button></div>
+        <div class="post-actions">${post.approved ? '<span class="chat-footnote" style="margin:5px 0">Ready to publish when a platform is connected.</span>' : `<button class="tiny-button" data-approve="${post.id}">Mark ready</button>`}<button class="tiny-button" data-archive-post="${post.id}">Archive</button><button class="tiny-button danger" data-delete="posts" data-id="${post.id}">Remove</button></div>
       </article>`).join("");
   }
 
   function renderBusiness() {
     const list = $("businessList");
-    if (!data.business.length) {
-      list.innerHTML = '<div class="empty-state">Your business prompts will be saved here, privately on this device.</div>';
-      return;
-    }
-    list.innerHTML = [...data.business].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(item => `<article class="entry-card"><div class="entry-title">${escapeHtml(item.business)}</div><div class="entry-date">${formatDate(item.createdAt)}</div><p class="entry-text"><strong>Your question:</strong> ${escapeHtml(item.question)}<br><br><strong>A place to start:</strong> ${escapeHtml(item.answer)}</p></article>`).join("");
+    if (list) list.innerHTML = data.business.length ? [...data.business].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(item=>`<article class="entry-card"><div class="entry-title">${escapeHtml(item.business)}</div><div class="entry-date">${formatDate(item.createdAt)}</div><p class="entry-text"><strong>Your question:</strong> ${escapeHtml(item.question)}<br><br><strong>A place to start:</strong> ${escapeHtml(item.answer)}</p></article>`).join("") : '<div class="empty-state">Your business prompts will be saved here, privately on this device.</div>';
+    const records = $("businessRecords");
+    if (records) { const items=data.businessRecords||[]; records.innerHTML=items.length?items.map(r=>`<article class="entry-card"><div class="entry-title">${escapeHtml(r.type)} · ${escapeHtml(r.party)}</div><div class="entry-date">${formatDate(r.createdAt)}</div><p class="entry-text">${escapeHtml(r.details)}</p><button class="tiny-button" data-share-business="${r.id}">Share on WhatsApp</button></article>`).join(""):'<div class="empty-state">Create a quotation, sales note, item, party or receipt to see it here.</div>'; }
   }
 
   function renderChat() {
     const container = $("chatMessages");
     if (!container) return;
+    const locked = sessionStorage.getItem("vigi.chat.locked") === "1";
+    const input = $("chatInput");
+    const send = $("chatForm")?.querySelector('button[type="submit"]');
+    if (input) input.disabled = locked;
+    if (send) send.disabled = locked;
+    if (locked) {
+      container.innerHTML = '<div class="chat-bubble"><div class="chat-meta">VIGI private chat</div>This conversation is locked. Open Social Hub → Chats and unlock it with your VIGI password.</div>';
+      if ($("chatLockStatus")) $("chatLockStatus").textContent = "Chat is locked.";
+      return;
+    }
+    if ($("chatLockStatus")) $("chatLockStatus").textContent = "Chat is currently unlocked.";
     const messages = JSON.parse(sessionStorage.getItem("vigi.chat") || "[]");
     if (!messages.length) {
-      container.innerHTML = '<div class="chat-bubble"><div class="chat-meta">Vigi AI</div>Hi! I’m glad you’re here. I can help you brainstorm, write a little something, or turn a big thought into a smaller next step. What’s on your mind?</div>';
+      container.innerHTML = '<div class="chat-bubble"><div class="chat-meta">VIGI AI</div>Hi! I’m glad you’re here. I can help you brainstorm, write a little something, or turn a big thought into a smaller next step. What’s on your mind?</div>';
     } else {
       container.innerHTML = messages.map(message => `<div class="chat-bubble${message.from === "you" ? " user" : ""}"><div class="chat-meta">${message.from === "you" ? "You" : "Vigi AI"}</div>${escapeHtml(message.text)}</div>`).join("");
     }
     container.scrollTop = container.scrollHeight;
     updateUsageLabels();
   }
-function updateUsageLabels() {
+function renderSocialExtras() {
+    const archived = $("archivedPosts");
+    if (archived) {
+      const items = (data.posts || []).filter(post => post.archived).sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt));
+      archived.innerHTML = items.length ? items.map(post => `
+        <article class="card feed-card">
+          <div class="feed-meta"><strong>${escapeHtml(account.name || account.loginId)}</strong><span class="feed-time">${formatDate(post.createdAt)}</span></div>
+          <p class="feed-body">${escapeHtml(post.text || "Media post")}</p>
+          <div class="post-actions"><button class="tiny-button" data-restore-post="${post.id}">Restore post</button></div>
+        </article>`).join("") : '<div class="empty-state">No archived posts yet. Use Archive on a post to keep it here.</div>';
+    }
+    const reels = $("socialReels");
+    if (reels) {
+      const stories = (data.stories || []).filter(story => story.data);
+      reels.innerHTML = stories.length ? stories.map(story => {
+        const video = String(story.type || "").startsWith("video/");
+        return `<article class="reel-card">${video ? `<video controls playsinline src="${story.data}"></video>` : `<img src="${story.data}" alt="Your story">`}<p>Saved on this device · ${formatDate(story.createdAt || Date.now())}</p></article>`;
+      }).join("") : '<div class="empty-state">No reels or stories yet. Add a photo or video from My Story on Home.</div>';
+    }
+  }
+
+  function updateUsageLabels() {
     if (!data) return;
 
     if ($("aiUsage")) {
@@ -488,17 +537,6 @@ function updateUsageLabels() {
       $("businessUsage").textContent = `${businessLeft} of ${DAILY_BUSINESS_LIMIT} tips left today`;
     }
   }
-  function friendlyReply(prompt) {
-    const text = prompt.toLowerCase();
-    if (/business|customer|sell|price|market|shop|client|brand/.test(text)) return "That sounds worth exploring. Try starting small: who is this for, what do they need most, and what’s one low-cost way to learn whether your idea helps? Pick one tiny next step, not the whole staircase.";
-    if (/post|instagram|social|caption|youtube|facebook/.test(text)) return "Let’s make it sound like you. Try this little shape: open with one honest sentence, share the detail you care about, and finish with an easy question. Draft it here, read it once out loud, and only share when it feels right.";
-    if (/plan|today|week|organize|overwhelm|busy/.test(text)) return "Let’s make the day feel lighter. Write down everything on your mind, circle the one thing that matters most, and choose a first step you can do in ten minutes. The rest can wait its turn.";
-    if (/idea|creative|design|make|create|inspire/.test(text)) return "Ooh, let’s play with it. What if you combine something you already love with one small problem you keep noticing? Write three messy versions, choose the most surprising one, and test it with a real person.";
-    if (/sad|stress|anxious|hard|lonely|tired/.test(text)) return "I’m sorry it feels heavy right now. You don’t have to solve it all in one go. If you can, take a breath and name one small thing that would make the next few minutes gentler. I’m here to help you think it through.";
-    if (/write|email|message|words|bio|intro/.test(text)) return "Let’s make the first draft easy: say what you want the reader to know, why it matters, and what they can do next. Don’t worry about making it perfect yet — a warm, clear first version is a lovely place to start.";
-    return "Thanks for telling me. Let’s take it one step at a time: what part feels most important to you, and what would a small, kind next step look like? I can help you brainstorm, plan, or find the words.";
-  }
-
   function countWords(value) {
     return value.trim().split(/\s+/).filter(Boolean).length;
   }
@@ -636,6 +674,24 @@ function updateUsageLabels() {
       return toast("Item permanently removed from Vigi.");
     }
 
+    const archivePost = event.target.closest("[data-archive-post]");
+    if (archivePost) {
+      const post = data.posts.find(item => item.id === archivePost.dataset.archivePost);
+      if (!post) return;
+      post.archived = true;
+      await persistData();
+      renderAll();
+      return toast("Post moved to your archive.");
+    }
+    const restorePost = event.target.closest("[data-restore-post]");
+    if (restorePost) {
+      const post = data.posts.find(item => item.id === restorePost.dataset.restorePost);
+      if (!post) return;
+      post.archived = false;
+      await persistData();
+      renderAll();
+      return toast("Post restored to your Social Hub.");
+    }
     const approve = event.target.closest("[data-approve]");
     if (approve) {
       const post = data.posts.find(item => item.id === approve.dataset.approve);
@@ -690,13 +746,34 @@ function updateUsageLabels() {
   $("postForm").addEventListener("submit", async event => {
     event.preventDefault();
     const text = $("postInput").value.trim();
-    if (!text) return toast("Write a little something first.");
-    data.posts.unshift({ id: crypto.randomUUID(), text, createdAt: new Date().toISOString(), approved: false });
+    const file = $("postMediaInput")?.files?.[0];
+    if (!text && !file) return toast("Add a caption or choose a photo/video first.");
+    if (file && file.size > 1024 * 1024) return toast("For encrypted on-device storage, choose a file under 1 MB.");
+    let media = "";
+    if (file) {
+      if (!file.type.startsWith("image/") && !["video/mp4", "video/webm"].includes(file.type)) {
+        return toast("Choose an image, MP4 or WebM video.");
+      }
+      try {
+        media = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read that media file."));
+          reader.onload = () => resolve(String(reader.result));
+          reader.readAsDataURL(file);
+        });
+      } catch (error) { return toast(error.message); }
+    }
+    data.posts.unshift({
+      id: crypto.randomUUID(), text, media, mediaType: file?.type || "",
+      createdAt: new Date().toISOString(), approved: false, archived: false
+    });
     await persistData();
     $("postInput").value = "";
+    $("postMediaInput").value = "";
     $("postCount").textContent = "0";
+    $("postMediaName").textContent = "Add photo or video (max 1 MB)";
     renderAll();
-    toast("Draft saved privately. It won’t be published automatically.");
+    toast("Your post draft is saved privately on this device.");
   });
 
   $("businessForm").addEventListener("submit", async event => {
@@ -724,72 +801,69 @@ function updateUsageLabels() {
 
 $("chatForm").addEventListener("submit", async event => {
   event.preventDefault();
-
+  const form = $("chatForm");
+  const sendButton = form.querySelector('button[type="submit"]');
   const text = $("chatInput").value.trim();
-  if (!text) return;
-
-  const used = dailyCount(data.assistantUsage || {});
-  if (used >= DAILY_ASSISTANT_LIMIT) {
-    return toast("You’ve used today’s 5 free messages. Try again tomorrow.");
-  }
+  if (!text || sendButton.disabled) return;
 
   if (countWords(text) > 100) {
     return toast("Please keep each message to 100 words or fewer.");
   }
 
   const config = window.VIGI_SUPABASE_CONFIG;
-
   if (!config?.url || !config?.publishableKey) {
-    return toast("VIGI AI configuration is missing.");
+    return toast("VIGI AI configuration is missing. Check supabase-config.js.");
   }
 
-  const messages = JSON.parse(
-    sessionStorage.getItem("vigi.chat") || "[]"
-  );
-
+  const messages = JSON.parse(sessionStorage.getItem("vigi.chat") || "[]");
   messages.push({ from: "you", text });
   $("chatInput").value = "";
   sessionStorage.setItem("vigi.chat", JSON.stringify(messages));
+  sendButton.disabled = true;
+  sendButton.textContent = "Thinking…";
   renderChat();
+  const typing = document.createElement("div");
+  typing.className = "chat-bubble vigi-typing";
+  typing.id = "vigiTyping";
+  typing.innerHTML = '<div class="chat-meta">VIGI AI</div><span class="typing-dots">VIGI is thinking<span>.</span><span>.</span><span>.</span></span>';
+  $("chatMessages").append(typing);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
 
   try {
-    const response = await fetch(
-      `${config.url}/functions/v1/vigi-ai`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": config.publishableKey
-        },
-        body: JSON.stringify({
-          messages: messages.slice(-20).map(message => ({
-            role: message.from === "you" ? "user" : "assistant",
-            content: message.text
-          }))
-        })
-      }
-    );
+    const response = await fetch(`${config.url.replace(/\/$/, "")}/functions/v1/vigi-ai`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": config.publishableKey,
+      },
+      body: JSON.stringify({
+        messages: messages.slice(-20).map(message => ({
+          role: message.from === "you" ? "user" : "assistant",
+          content: message.text
+        }))
+      })
+    });
 
-    const result = await response.json();
-
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
     if (!response.ok || !result.reply) {
-      throw new Error(result.error || "VIGI AI could not respond.");
+      const detail = result.error || result.message || `AI service returned HTTP ${response.status}.`;
+      throw new Error(detail);
     }
 
     messages.push({ from: "vigi", text: result.reply });
     sessionStorage.setItem("vigi.chat", JSON.stringify(messages));
-
-    data.assistantUsage = {
-      day: currentDay(),
-      count: used + 1
-    };
-
     renderChat();
-    await persistData();
-
+    toast("VIGI AI replied.");
   } catch (error) {
     console.error("VIGI AI error:", error);
-    toast(error.message || "AI connection failed. Please try again.");
+    toast(error.message || "VIGI AI could not connect. Please try again.");
+    renderChat();
+  } finally {
+    $("vigiTyping")?.remove();
+    sendButton.disabled = false;
+    sendButton.innerHTML = 'Send <span aria-hidden="true">↗</span>';
+    $("chatInput").focus();
   }
 });
 
@@ -850,17 +924,59 @@ $("chatForm").addEventListener("submit", async event => {
 
   $("addStoryButton")?.addEventListener("click", () => $("storyFileInput").click());
   $("storyFileInput")?.addEventListener("change", async event => {
+    const file = event.target.files?.[0]; if (!file) return;
+    if (!file.type.startsWith("image/")) { event.target.value = ""; return toast("Story editor currently supports image stories. Video stories can be added without text editing."); }
+    if (file.size > 1024*1024) { event.target.value = ""; return toast("For local storage, keep each story under 1 MB."); }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const overlay = document.createElement("div"); overlay.className = "story-editor"; overlay.id = "storyEditor";
+      overlay.innerHTML = `<div class="story-editor-card"><div class="panel-head"><strong>Edit your story</strong><button type="button" class="quiet-button" id="closeStoryEditor">Close</button></div><div class="story-stage"><img id="storyPreviewImage" alt="Story preview"><div class="story-overlay-text" id="storyOverlayText"></div></div><div class="field"><label for="storyTextInput">Add text</label><textarea id="storyTextInput" maxlength="160" placeholder="Write something..."></textarea></div><div class="field"><label for="storyTextColor">Text colour</label><select id="storyTextColor"><option value="#ffffff">White</option><option value="#f4d27e">Gold</option><option value="#ff8eb5">Pink</option><option value="#111111">Black</option></select></div><div class="field"><label for="storyTextSize">Text size</label><input id="storyTextSize" type="range" min="16" max="44" value="25"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="storyClearText" type="button">Clear text</button><button class="primary" id="publishStoryLocal" type="button">Save story</button></div><p class="chat-footnote">Saved locally on this device. Public sharing requires VIGI cloud media and audience services.</p></div>`;
+      document.body.append(overlay); $("storyPreviewImage").src = reader.result;
+      const update = () => { const t=$("storyOverlayText"); t.textContent=$("storyTextInput").value; t.style.color=$("storyTextColor").value; t.style.fontSize=$("storyTextSize").value+"px"; };
+      ["storyTextInput","storyTextColor","storyTextSize"].forEach(id=>$(id).addEventListener("input",update));
+      $("storyClearText").onclick=()=>{$("storyTextInput").value="";update();};
+      $("closeStoryEditor").onclick=()=>overlay.remove();
+      $("publishStoryLocal").onclick=async()=>{
+        const canvas=document.createElement("canvas"),img=$("storyPreviewImage"),ctx=canvas.getContext("2d");
+        canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.drawImage(img,0,0);
+        const textValue=$("storyTextInput").value.trim(); if(textValue){const size=Number($("storyTextSize").value)*canvas.width/Math.max(320,img.clientWidth);ctx.font=`800 ${size}px system-ui`;ctx.fillStyle=$("storyTextColor").value;ctx.textAlign="center";ctx.shadowColor="#000";ctx.shadowBlur=8;const lines=textValue.split("\n");lines.forEach((line,i)=>ctx.fillText(line,canvas.width/2,canvas.height*.48+i*size*1.25,canvas.width*.84));}
+        const finalData=canvas.toDataURL("image/jpeg",.88);data.stories=data.stories||[];data.stories.unshift({id:crypto.randomUUID(),data:finalData,type:"image/jpeg",createdAt:Date.now()});
+        try{await persistData();renderStories();overlay.remove();toast("Story saved with your edits.");}catch(e){toast("Could not save this story. Try a smaller image.");}
+      };
+    };
+    reader.readAsDataURL(file); event.target.value = "";
+  });
+
+  $("themeToggle")?.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  document.addEventListener("click", async event => {
+    const tab = event.target.closest("[data-social-tab]");
+    if (tab) {
+      const name = tab.dataset.socialTab;
+      document.querySelectorAll("[data-social-tab]").forEach(button => button.classList.toggle("active", button === tab));
+      document.querySelectorAll("[data-social-panel]").forEach(panel => {
+        const active = panel.dataset.socialPanel === name;
+        panel.hidden = !active;
+        panel.classList.toggle("active", active);
+      });
+      if (name === "reels" || name === "archive") renderSocialExtras();
+      return;
+    }
+    const lockButton = event.target.closest("[data-lock-chats]");
+    if (lockButton) {
+      if (!await verifyPasswordPrompt()) return;
+      const currentlyLocked = sessionStorage.getItem("vigi.chat.locked") === "1";
+      sessionStorage.setItem("vigi.chat.locked", currentlyLocked ? "0" : "1");
+      renderChat();
+      return toast(currentlyLocked ? "Your AI chat is unlocked." : "Your AI chat is locked for this browser session.");
+    }
+  });
+
+  $("postMediaInput")?.addEventListener("change", event => {
     const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/") && !["video/mp4","video/webm"].includes(file.type)) return toast("Choose an image or MP4/WebM video.");
-    if (file.size > 1024*1024) return toast("For local encrypted storage, keep each story under 1 MB. Cloud media upload will support larger files after backend setup.");
-    try {
-      const dataUrl = await new Promise((resolve,reject) => { const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file); });
-      data.stories = data.stories || [];
-      data.stories.unshift({ id: crypto.randomUUID(), data: dataUrl, type: file.type, createdAt: Date.now() });
-      await persistData(); renderStories(); toast("Your story is saved on this device.");
-    } catch (error) { console.error(error); toast("Could not save this story."); }
-    event.target.value = "";
+    if ($("postMediaName")) $("postMediaName").textContent = file ? `${file.name} · ${Math.ceil(file.size / 1024)} KB` : "Add photo or video (max 1 MB)";
   });
 
   $("notificationButton")?.addEventListener("click", () => {
@@ -872,8 +988,9 @@ $("chatForm").addEventListener("submit", async event => {
   $("saveProfileButton")?.addEventListener("click", async () => {
     const name = $("settingsName").value.trim();
     const username = $("settingsUsername").value.trim();
+    const bio = $("settingsBio")?.value.trim() || "";
     if (!name || !/^[A-Za-z0-9._-]{3,32}$/.test(username)) return toast("Enter a display name and a username of 3–32 valid characters.");
-    account.name = name; account.loginId = username;
+    account.name = name; account.loginId = username; account.bio = bio;
     localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
     $("userName").textContent = name;
     $("userAvatar").textContent = name.charAt(0).toUpperCase();
@@ -889,6 +1006,26 @@ $("chatForm").addEventListener("submit", async event => {
   });
   $("blockedButton")?.addEventListener("click", () => toast((data.blocked || []).length ? `Blocked users: ${data.blocked.join(", ")}` : "No users are blocked on this device. Cloud blocking needs the social backend."));
 
+  document.addEventListener("click", event => { const share=event.target.closest("[data-share-business]"); if(!share)return; const r=(data.businessRecords||[]).find(x=>x.id===share.dataset.shareBusiness); if(r){const msg=`VIGI ${r.type}\nParty: ${r.party}\nDetails: ${r.details}`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener");} });
+  $("profileTopButton")?.addEventListener("click", () => navigateTo("settings"));
+  $("userSearchButton")?.addEventListener("click", () => {
+    const q=$("userSearchInput").value.trim();
+    $("userSearchResult").textContent=q ? `Searching for @${q} requires the secure VIGI user directory. It is not connected in this local-first build.` : "Enter a username first.";
+  });
+  document.querySelectorAll("[data-platform-connect]").forEach(button=>button.addEventListener("click",()=>toast(`${button.dataset.platformConnect} connection requires a registered developer app, OAuth redirect URL and approved API permissions. The Connect button is a setup placeholder, not a live connection yet.`)));
+  $("businessConnectButton")?.addEventListener("click", () => toast("Software connection needs the provider name and its supported API/OAuth integration. No password should be entered here."));
+  document.querySelectorAll("[data-business-tool]").forEach(button => button.addEventListener("click", async () => {
+    const type=button.dataset.businessTool;
+    const party=prompt(`${type} — customer / party name:`); if(party===null)return;
+    const details=prompt(`${type} — items, quantity, amount and notes:`); if(details===null)return;
+    const record={id:crypto.randomUUID(),type,party,details,createdAt:new Date().toISOString()};
+    data.businessRecords=data.businessRecords||[];data.businessRecords.unshift(record);
+    try{await persistData();const msg=`VIGI ${type}\nParty: ${party}\nDetails: ${details}\nCreated: ${new Date().toLocaleString()}`;const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;if(confirm("Record saved on this device. Open WhatsApp to share it now?"))window.open(url,"_blank","noopener");toast(`${type} saved locally.`);}catch(e){toast("Could not save this business record.");}
+  }));
+  $("settingsPhoto")?.addEventListener("change", async event => {
+    const file=event.target.files?.[0];if(!file)return;if(file.size>1024*1024)return toast("Choose a profile photo under 1 MB.");
+    const reader=new FileReader();reader.onload=async()=>{account.photo=reader.result;localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));const avatar=$("userAvatar");avatar.innerHTML=`<img src="${reader.result}" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;toast("Profile photo saved on this device.");};reader.readAsDataURL(file);
+  });
   $("backupFile").addEventListener("change", event => {
     if (event.target.files?.[0]) importBackup(event.target.files[0]);
   });

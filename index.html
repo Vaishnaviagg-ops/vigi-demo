@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f9fc">
   <meta name="description" content="Vigi — your private little corner to plan, write and keep things safe.">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="vigi-icon.png?v=20261230b" type="image/png">
   <title>Vigi — a little space for you</title>
   <style>
     :root {
@@ -326,6 +326,62 @@
       .app-shell{padding-bottom:76px}
     }
 
+
+    /* VIGI theme switch: premium dark by default, readable light with pink accent */
+    html[data-theme="light"]{color-scheme:light}
+    html[data-theme="light"] body{background:#fff8fb!important;color:#302536!important}
+    html[data-theme="light"] .sidebar,html[data-theme="light"] .mobile-nav{background:#fff!important;border-color:#f0dce5!important}
+    html[data-theme="light"] .auth-screen{background:radial-gradient(ellipse at 50% 0%,#ffe2ee,transparent 60%),#fff8fb!important}
+    html[data-theme="light"] .auth-card,html[data-theme="light"] .card,html[data-theme="light"] .welcome-card,html[data-theme="light"] .plan-card,html[data-theme="light"] .side-note,html[data-theme="light"] .privacy-card,html[data-theme="light"] .entry-card,html[data-theme="light"] .doc-card,html[data-theme="light"] .trash-card{background:#fff!important;color:#302536!important;border-color:#f0dce5!important}
+    html[data-theme="light"] .logo{color:#302536!important}
+    html[data-theme="light"] .logo-mark{background:#f0a9c7!important;color:#fff!important;box-shadow:0 0 0 4px #f0a9c722,0 0 22px #f0a9c722}
+    html[data-theme="light"] .primary{background:#e99abb!important;color:#fff!important;border-color:#e99abb!important}
+    html[data-theme="light"] .primary:hover{background:#d97fa8!important}
+    html[data-theme="light"] .secondary,html[data-theme="light"] .quiet-button{background:#fff!important;color:#554454!important;border-color:#efd7e2!important}
+    html[data-theme="light"] .field input,html[data-theme="light"] .field textarea,html[data-theme="light"] .field select,html[data-theme="light"] .composer textarea,html[data-theme="light"] .chat-input input{background:#fffafd!important;color:#302536!important;border-color:#efd7e2!important}
+    html[data-theme="light"] .field label,html[data-theme="light"] .subheading,html[data-theme="light"] .chat-footnote,html[data-theme="light"] .nav-label,html[data-theme="light"] .entry-date,html[data-theme="light"] .doc-size{color:#806d7b!important}
+    html[data-theme="light"] .nav-item{color:#554454!important}
+    html[data-theme="light"] .nav-item:hover,html[data-theme="light"] .nav-item.active{background:#fff0f6!important;color:#b94e7b!important}
+    html[data-theme="light"] .welcome-card{background:linear-gradient(120deg,#fff0f6,#fff)!important;border:1px solid #f0c9da!important}
+    html[data-theme="light"] .tip-card,html[data-theme="light"] .post-preview,html[data-theme="light"] .recovery-key,html[data-theme="light"] .notice{background:#fff5f9!important;color:#594858!important;border-color:#f0dce5!important}
+    html[data-theme="light"] .secure-banner{background:#fff5f9!important;color:#594858!important;border-color:#f0dce5!important}
+    html[data-theme="light"] .social-account,html[data-theme="light"] .entry-card,html[data-theme="light"] .doc-card,html[data-theme="light"] .trash-card{background:#fffafd!important;border-color:#f0dce5!important}
+    html[data-theme="light"] .link-button,html[data-theme="light"] .panel-link{color:#b94e7b!important}
+    html[data-theme="light"] .story-action{color:#302536}
+    html[data-theme="light"] .story-inner{background:#fff!important;border-color:#fff!important}
+    .social-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    .social-tab{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--white);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .social-tab.active{background:var(--blue-wash);border-color:var(--blue);color:var(--blue-dark)}
+    .social-panel[hidden]{display:none!important}
+    .post-media-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:12px}
+    .post-media-picker label{display:inline-flex;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink);font-weight:700}
+    .post-media{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin:12px 0;background:#050505}
+    .social-reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:16px}
+    .reel-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+    .reel-card img,.reel-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#080808}
+    .reel-card p{padding:10px;margin:0;color:var(--muted);font-size:12px}
+    .vigi-typing{opacity:.85}
+    .typing-dots span{animation:vigiDot 1s infinite alternate}
+    .typing-dots span:nth-child(2){animation-delay:.2s}.typing-dots span:nth-child(3){animation-delay:.4s}
+    @keyframes vigiDot{from{opacity:.25}to{opacity:1}}
+    button:disabled{opacity:.65;cursor:wait}
+    @media(max-width:600px){.social-tab{padding:9px 12px;font-size:12px}.social-reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+    .vigi-brand-logo{width:112px;height:48px;object-fit:contain;border-radius:7px;background:#000;display:block}
+    .sidebar .vigi-brand-logo{width:116px;height:54px}.mobile-brand .vigi-brand-logo{width:90px;height:42px}
+    .chat-shell{height: min(68vh,720px);min-height:430px;grid-template-rows:minmax(0,1fr) auto}
+    .chat-messages{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9a7a3b transparent}
+    .chat-bubble{max-width:min(78%,680px);overflow-wrap:anywhere;white-space:pre-wrap}
+    .business-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .profile-photo-preview{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #d6b15e}
+    .story-editor{position:fixed;inset:0;z-index:80;background:#000d;display:grid;place-items:center;padding:16px}
+    .story-editor-card{width:min(460px,100%);max-height:92vh;overflow:auto;background:#111318;border:1px solid #51452b;border-radius:18px;padding:16px;color:#f5f2e9}
+    .story-stage{position:relative;width:100%;aspect-ratio:9/16;max-height:58vh;background:#050505;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+    .story-stage img{width:100%;height:100%;object-fit:contain}.story-overlay-text{position:absolute;left:8%;top:40%;max-width:84%;font-size:25px;font-weight:800;color:white;text-shadow:0 2px 8px #000;white-space:pre-wrap;overflow-wrap:anywhere}
+    .profile-top-action{border:1px solid #51452b;background:#17191e;color:#e7c875;border-radius:50%;width:42px;height:42px;cursor:pointer}
+    @media(max-width:700px){.chat-shell{height:62vh;min-height:360px}.chat-bubble{max-width:88%}.vigi-brand-logo{width:88px;height:40px}.business-tools{grid-template-columns:1fr 1fr}}
+    html[data-theme="light"] .story-editor-card{background:#fff;color:#302536;border-color:#efd7e2}
   </style>
 </head>
 <body>
@@ -335,19 +391,20 @@
 
   <div class="app-shell hidden" id="appShell">
     <aside class="sidebar">
-      <a class="logo" href="#" aria-label="Vigi home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#e89ab8">.</span></a>
+      <a class="logo" href="#" aria-label="Vigi home"><img class="vigi-brand-logo" src="vigi-logo.png?v=20261230b" alt="VIGI"></a>
       <p class="nav-label">Your space</p>
       <nav class="nav-group" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="m3 9 7-6 7 6v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Home</button>
-        <button class="nav-item" data-view="assistant"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>VIGI AI</button><button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 8h7m-7 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Social Hub</button>
+        <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Search</button>
+        <button class="nav-item" data-view="social"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H7l-4.5 2V6A1.5 1.5 0 0 1 4 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 8h7m-7 3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Social Hub</button>
         <button class="nav-item" data-view="business"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="11" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6m-10 4.5h14m-8 0v2h2v-2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>Business Hub</button>
       </nav>
       <p class="nav-label" style="margin-top:24px">Keep close</p>
       <nav class="nav-group" aria-label="Personal tools">
         <button class="nav-item" data-view="diary"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M5 3.5h10a1 1 0 0 1 1 1v12l-6-3-6 3v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 7h6m-6 3h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>My diary<span class="nav-count" id="diaryCount">0</span></button>
-        <button class="nav-item" data-view="vault"><span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5m-3.5 3v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>Safe &amp; sound<span class="nav-count" id="docCount">0</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings &amp; Safety</button>
       </nav>
-      <nav class="nav-group" style="margin-top:18px"><button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button></nav>
+
       <div class="sidebar-bottom">
         <div class="privacy-card"><strong><span style="color:#76a789">✳</span> Private by design</strong><p>Your notes are encrypted on this device. No cloud account is connected.</p></div>
         <div class="user-row"><div class="avatar" id="userAvatar">V</div><div style="min-width:0"><div class="user-name" id="userName">Your space</div><div class="user-plan">Free · this device</div></div><button class="logout" id="logoutButton" aria-label="Lock Vigi" title="Lock Vigi"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M7 4.5V3.8A1.8 1.8 0 0 1 8.8 2h2.4A1.8 1.8 0 0 1 13 3.8v.7m-9 0h12v12H4v-12Zm6 4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -356,9 +413,9 @@
 
     <main class="main">
       <header class="topbar">
-        <a class="mobile-brand logo" href="#" aria-label="Vigi home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.1 2.5-5 5.5-5s5.1 1.9 5.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.5a2.6 2.6 0 0 1 0 5M17 14c2.1.4 3.3 2 3.5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>vigi<span style="color:#e89ab8">.</span></a>
+        <a class="mobile-brand logo" href="#" aria-label="Vigi home"><img class="vigi-brand-logo" src="vigi-logo.png?v=20261230b" alt="VIGI"></a>
         <div class="greeting-stack"><div class="greeting-small" id="todayGreeting">Your VIGI space</div><div class="top-greeting" id="topGreeting">Good to see you</div></div>
-        <div class="top-actions"><span class="date-chip" id="dateChip"></span><button class="quiet-button hidden" id="installButton">Install app</button><button class="quiet-button" id="inviteButton">Invite a friend</button><button class="quiet-button" id="lockTop">Lock <span aria-hidden="true">⌑</span></button></div>
+        <div class="top-actions"><button class="profile-top-action" id="profileTopButton" type="button" title="Profile" aria-label="Profile">☺</button><span class="date-chip" id="dateChip"></span><button class="quiet-button hidden" id="installButton">Install app</button><button class="quiet-button" id="themeToggle" type="button">☀ Light mode</button><button class="quiet-button" id="inviteButton">Invite a friend</button><button class="quiet-button" id="lockTop">Lock <span aria-hidden="true">⌑</span></button></div>
       </header>
 
       <section class="view active" id="view-home">
@@ -383,29 +440,77 @@
       </section>
 
       <section class="view" id="view-assistant">
-        <div class="page-heading"><div><p class="eyebrow">Your AI workspace</p><h1>VIGI AI</h1><p class="subheading">Brainstorm, write, plan, or just untangle a thought.</p></div><span class="local-tag">Local preview</span></div>
+        <div class="page-heading"><div><p class="eyebrow">Your AI workspace</p><h1>VIGI AI</h1><p class="subheading">Brainstorm, write, plan, or just untangle a thought.</p></div><span class="local-tag">VIGI AI</span></div>
         <div class="two-column">
-          <div><div class="card chat-shell"><div class="chat-messages" id="chatMessages"></div><form class="chat-input" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="700" placeholder="What’s on your mind?" aria-label="Message Vigi"><button class="primary" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button></form></div><p class="chat-footnote"> VIGI AI is ready to help you with your questions.</p><div class="suggestions"><button class="suggestion" data-prompt="Help me brainstorm a creative idea">Brainstorm an idea</button><button class="suggestion" data-prompt="Help me make a simple plan for today">Plan my day</button><button class="suggestion" data-prompt="Help me write a friendly social post">Write a post</button></div></div>
-          <aside class="side-column"><div class="plan-card"><h3>A little more room?</h3><p>Your personal AI assistant is ready to help you.</p><span class="limited-badge" id="aiUsage">VIGI AI Assistant</span></div><div class="side-note"><strong>Your privacy matters.</strong><p>Use VIGI AI responsibly and avoid sharing sensitive personal information.</p></div></aside>
+          <div><div class="card chat-shell"><div class="chat-messages" id="chatMessages"></div><form class="chat-input" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="700" placeholder="What’s on your mind?" aria-label="Message Vigi"><button class="primary" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button></form></div><p class="chat-footnote"> Messages are sent securely to your VIGI AI service. Do not share passwords or sensitive secrets.</p><div class="suggestions"><button class="suggestion" data-prompt="Help me brainstorm a creative idea">Brainstorm an idea</button><button class="suggestion" data-prompt="Help me make a simple plan for today">Plan my day</button><button class="suggestion" data-prompt="Help me write a friendly social post">Write a post</button></div></div>
+          <aside class="side-column"><div class="plan-card"><h3>Your AI workspace</h3><p>Ask questions, draft content, plan projects and explore ideas.</p><span class="limited-badge" id="aiUsage">VIGI AI Assistant</span></div><div class="side-note"><strong>Your privacy matters.</strong><p>Use VIGI AI responsibly and avoid sharing sensitive personal information.</p></div></aside>
         </div>
+      </section>
+
+
+      <section class="view" id="view-search">
+        <div class="page-heading"><div><p class="eyebrow">Find your people</p><h1>Search VIGI</h1><p class="subheading">Search a VIGI username or ID.</p></div></div>
+        <div class="card panel"><div class="field"><label for="userSearchInput">VIGI ID or username</label><input id="userSearchInput" placeholder="Enter a VIGI username"></div><button class="primary" id="userSearchButton" type="button">Search</button><div id="userSearchResult" class="chat-footnote" style="margin-top:14px">User search needs the shared VIGI account directory to be connected.</div></div>
       </section>
 
       <section class="view" id="view-social">
-        <div class="page-heading"><div><p class="eyebrow">Share when you’re ready</p><h1>Social Hub</h1><p class="subheading">Draft ideas here and approve them before you post anywhere.</p></div><span class="local-tag">Nothing auto-posts</span></div>
-        <div class="two-column">
-          <div><form class="card composer" id="postForm"><div class="panel-head"><span class="panel-title">What would you like to share?</span><span class="local-tag">Private preview</span></div><textarea id="postInput" maxlength="500" placeholder="A thought, a little update, something you made…" aria-label="Write a post"></textarea><div class="composer-bottom"><span class="char-count"><span id="postCount">0</span>/500</span><button class="primary" type="submit">Save draft <span aria-hidden="true">↗</span></button></div></form><div class="feed" id="postFeed"></div></div>
-          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">Connect a platform</span></div><div style="display:grid;gap:8px"><div class="social-account"><span class="platform-dot">ig</span><div><div class="social-name">Instagram</div><div class="social-status">Not connected</div></div></div><div class="social-account"><span class="platform-dot">f</span><div><div class="social-name">Facebook</div><div class="social-status">Not connected</div></div></div><div class="social-account"><span class="platform-dot">yt</span><div><div class="social-name">YouTube</div><div class="social-status">Not connected</div></div></div></div><p class="chat-footnote">Secure connections need each platform’s official authorization. This preview never asks for or stores your social passwords.</p></div><div class="side-note"><strong>Your say, every time.</strong><p>Approve a draft to mark it ready. It stays here; actual posting and social-account access are not connected in this preview.</p></div></aside>
-        </div>
+        <div class="page-heading"><div><p class="eyebrow">Create, watch and organise</p><h1>Social Hub</h1><p class="subheading">Your content studio for posts, reels and private chat controls.</p></div><span class="local-tag">Private on this device</span></div>
+        <nav class="social-tabs" aria-label="Social Hub sections">
+          <button class="social-tab active" type="button" data-social-tab="posts">✦ Create Post</button>
+          <button class="social-tab" type="button" data-social-tab="reels">▶ Reels</button>
+          <button class="social-tab" type="button" data-social-tab="chats">▣ Chats</button>
+          <button class="social-tab" type="button" data-social-tab="archive">▤ Archive</button>
+        </nav>
+        <section class="social-panel active" data-social-panel="posts">
+          <div class="two-column">
+            <div>
+              <form class="card composer" id="postForm">
+                <div class="panel-head"><span class="panel-title">Create a post</span><span class="local-tag">Draft</span></div>
+                <textarea id="postInput" maxlength="500" placeholder="Write a caption that sounds like you…" aria-label="Write a post"></textarea>
+                <div class="post-media-picker"><label for="postMediaInput">＋ Add photo or video</label><input id="postMediaInput" type="file" accept="image/*,video/mp4,video/webm" hidden><span id="postMediaName">Add photo or video (max 1 MB)</span></div>
+                <div class="composer-bottom"><span class="char-count"><span id="postCount">0</span>/500</span><button class="primary" type="submit">Save post draft ↗</button></div>
+              </form>
+              <div class="feed" id="postFeed"></div>
+            </div>
+            <aside class="side-column">
+              <div class="card panel"><div class="panel-head"><span class="panel-title">Social accounts</span></div>
+                <div style="display:grid;gap:8px">
+                  <div class="social-account"><span class="platform-dot">ig</span><div style="flex:1"><div class="social-name">Instagram</div><div class="social-status">Needs official OAuth setup</div></div><button class="quiet-button" data-platform-connect="Instagram" type="button">Connect</button></div>
+                  <div class="social-account"><span class="platform-dot">f</span><div style="flex:1"><div class="social-name">Facebook</div><div class="social-status">Needs official OAuth setup</div></div><button class="quiet-button" data-platform-connect="Facebook" type="button">Connect</button></div>
+                  <div class="social-account"><span class="platform-dot">yt</span><div style="flex:1"><div class="social-name">YouTube</div><div class="social-status">Needs official OAuth setup</div></div><button class="quiet-button" data-platform-connect="YouTube" type="button">Connect</button></div>
+                </div>
+                <p class="chat-footnote">Never enter your social passwords here. Publishing requires each platform’s official API authorization.</p>
+              </div>
+              <div class="side-note"><strong>Made for your voice.</strong><p>Save captions and media drafts here. Nothing is published without a connected platform and your approval.</p></div>
+            </aside>
+          </div>
+        </section>
+        <section class="social-panel" data-social-panel="reels" hidden>
+          <div class="card panel"><div class="panel-head"><span class="panel-title">Your Reels & Stories</span><button class="quiet-button" type="button" data-go="home">＋ Add story/video</button></div><p class="chat-footnote">Videos and stories saved on Home appear here. Add a story from Home to build your local reels collection.</p><div id="socialReels" class="social-reels"></div></div>
+        </section>
+        <section class="social-panel" data-social-panel="chats" hidden>
+          <div class="two-column">
+            <div class="card panel"><div class="panel-head"><span class="panel-title">Chat privacy</span><span class="local-tag">Device protection</span></div>
+              <p class="chat-footnote">Your VIGI AI conversation is stored in this browser session. Lock it when you step away.</p>
+              <button class="primary" type="button" data-lock-chats>Lock / unlock AI chat</button>
+              <div id="chatLockStatus" class="chat-footnote" style="margin-top:12px">Chat is currently unlocked.</div>
+            </div>
+            <div class="side-note"><strong>VIGI user-to-user chats</strong><p>Private messaging between different VIGI accounts is not connected yet. It needs secure cloud accounts, message tables, access rules and realtime delivery. This screen will not pretend local notes are real messages.</p></div>
+          </div>
+        </section>
+        <section class="social-panel" data-social-panel="archive" hidden>
+          <div class="card panel"><div class="panel-head"><span class="panel-title">Archived posts</span></div><div id="archivedPosts" class="feed"></div></div>
+        </section>
       </section>
 
       <section class="view" id="view-business">
-        <div class="page-heading"><div><p class="eyebrow">For your next good idea</p><h1>Business Hub</h1><p class="subheading">A small, local starter guide for thinking through a business question.</p></div><span class="limited-badge" id="businessUsage">3 tips a day</span></div>
+        <div class="page-heading"><div><p class="eyebrow">For your next good idea</p><h1>Business Hub</h1><p class="subheading">Create and organise everyday business records in one workspace.</p></div><button class="quiet-button" data-go="diary">▣ My Diary</button></div>
         <div class="two-column">
           <form class="card journal-editor" id="businessForm"><div class="panel-head"><span class="panel-title">What are you working on?</span></div><div class="field" style="margin:0"><label for="businessType">Your business or idea</label><input id="businessType" maxlength="100" placeholder="e.g. a neighbourhood bakery"></div><div class="field" style="margin:0"><label for="businessQuestion">What would you like to think through?</label><textarea id="businessQuestion" maxlength="500" placeholder="Tell me about a goal, a customer, or a small challenge…"></textarea></div><button class="primary" type="submit">Get a starter prompt <span aria-hidden="true">↗</span></button><div class="chat-footnote">Starter guidance is generated from a few built-in examples. It’s not professional, legal, tax, or financial advice.</div></form>
-          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">A few starting points</span><span aria-hidden="true">✳</span></div><div class="tip-card"><div class="tip-label">Know your people</div><p>Describe one person who would love your offer. What do they need today?</p></div><div class="tip-card" style="margin-top:9px"><div class="tip-label">Try one small thing</div><p>What low-cost experiment could you run this week to learn what works?</p></div></div><div class="side-note"><strong>Useful, not a promise.</strong><p>Vigi’s business nook is a lightweight idea journal, not a replacement for expert advice or market research.</p></div></aside>
+          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">Business tools</span><span aria-hidden="true">✦</span></div><div class="business-tools"><button class="secondary" data-business-tool="Quotation">＋ Quotation</button><button class="secondary" data-business-tool="Sales invoice">＋ Sales invoice</button><button class="secondary" data-business-tool="Items">＋ Items</button><button class="secondary" data-business-tool="Party">＋ Party</button><button class="secondary" data-business-tool="Purchase receipt">＋ Purchase receipt</button><button class="secondary" data-business-tool="Expense receipt">＋ Expense receipt</button></div><p class="chat-footnote">Create a record, then use Share to send it through WhatsApp. These records are saved on this device.</p><div class="field"><label for="businessSoftware">Connect existing software</label><input id="businessSoftware" placeholder="Software name or integration URL"></div><button class="quiet-button" id="businessConnectButton" type="button">Check connection options</button></div><div class="side-note"><strong>Useful, not a promise.</strong><p>Vigi’s business nook is a lightweight idea journal, not a replacement for expert advice or market research.</p></div></aside>
         </div>
-        <div class="card panel" style="margin-top:18px"><div class="panel-head"><span class="panel-title">My Diary for Business</span><button class="panel-link" data-go="diary">Open My Diary ↗</button></div><p class="subheading">Keep private business notes, ideas and decisions in your encrypted diary.</p></div>
-        <div class="split-heading">Your recent prompts</div><div class="journal-list" id="businessList"></div>
+        <div class="card panel" style="margin-top:18px"><div class="panel-head"><span class="panel-title">My Diary</span><button class="panel-link" data-go="diary">Open My Diary ↗</button></div><p class="subheading">Your private diary is one tap away.</p></div>
+        <div class="split-heading">Your business records</div><div class="journal-list" id="businessRecords"></div><div class="split-heading">Your recent prompts</div><div class="journal-list" id="businessList"></div>
       </section>
 
       <section class="view" id="view-diary">
@@ -417,24 +522,13 @@
         <div class="split-heading">Your pages</div><div class="journal-list" id="diaryList"></div>
       </section>
 
-      <section class="view" id="view-vault">
-        <div class="page-heading"><div><p class="eyebrow">Keep the important bits close</p><h1>Safe &amp; sound</h1><p class="subheading">Notes and small files are encrypted on this device before they’re stored.</p></div><span class="local-tag">Encrypted here</span></div>
-        <div class="secure-banner"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.5-2.5 6.4-6 7.9-3.5-1.5-6-4.4-6-7.9V5l6-2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.3 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>No passwords for other sites.</strong><br>Store non-sensitive notes and documents, but never save bank details, recovery phrases, or other website passwords in this prototype. Keep your Vigi recovery key somewhere private and offline.</div></div>
-        <div class="two-column" style="margin-top:16px">
-          <form class="card journal-editor" id="docForm"><div class="panel-head"><span class="panel-title">Tuck a file away</span><span class="local-tag">Up to 1 MB</span></div><div class="field" style="margin:0"><label for="docFile">Choose a document</label><input id="docFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.csv,.md" style="padding:10px;font-size:10px"></div><p class="chat-footnote">Small files only; storage space depends on your browser. The browser may keep a local copy. Don’t use this as your only backup.</p><button class="primary" type="submit">Save encrypted file</button></form>
-          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">A backup, just in case</span></div><p class="chat-footnote" style="margin:0 0 12px">Download a password-encrypted copy you can keep offline. You’ll need your Vigi password to import it.</p><button class="secondary full" data-export>Download encrypted backup</button><div style="height:8px"></div><label class="secondary full" style="cursor:pointer"><input id="backupFile" type="file" accept=".vigi-backup,application/json" style="display:none">Import encrypted backup</label><p class="chat-footnote" style="margin-top:9px">Import replaces this device’s saved Vigi data.</p></div></aside>
-        </div>
-        <div class="split-heading">Stored on this device</div><div class="doc-list" id="docList"></div>
-        <div class="split-heading">Recently removed <span id="trashCount"></span></div><div class="trash-list" id="trashList"></div>
-      </section>
-
       <section class="view" id="view-settings">
         <div class="page-heading"><div><p class="eyebrow">Make VIGI yours</p><h1>Settings</h1><p class="subheading">Manage your profile, preferences and privacy.</p></div></div>
         <div class="settings-grid">
           <div class="card panel"><div class="panel-head"><span class="panel-title">Profile</span></div>
             <div class="field"><label for="settingsName">Display name</label><input id="settingsName" maxlength="50" placeholder="Your display name"></div>
-            <div class="field"><label for="settingsUsername">Username</label><input id="settingsUsername" maxlength="32" placeholder="Your VIGI username"></div>
-            <button class="primary" id="saveProfileButton" type="button">Save profile</button>
+            <div class="field"><label for="settingsUsername">Username</label><input id="settingsUsername" maxlength="32" placeholder="Your VIGI username"></div><div class="field"><label for="settingsBio">Bio</label><textarea id="settingsBio" maxlength="160" placeholder="A little about you"></textarea></div><div class="field"><label for="settingsPhoto">Profile photo</label><input id="settingsPhoto" type="file" accept="image/*"></div>
+            <button class="primary" id="saveProfileButton" type="button">Save profile</button><p class="chat-footnote">Password recovery: use “Forgot password?” on the login screen and your recovery key. A normal in-session password change is not available in this local encrypted build.</p>
           </div>
           <div class="card panel"><div class="panel-head"><span class="panel-title">Preferences</span></div>
             <div class="setting-row"><div><strong>Language</strong><small>App display language</small></div><select id="languageSetting"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
@@ -449,14 +543,25 @@
             <button class="secondary full" id="settingsLogout" type="button">Log out of VIGI</button>
           </div>
         </div>
+
+        <div class="split-heading">Safe &amp; Sound</div>
+
+        <div class="page-heading"><div><p class="eyebrow">Keep the important bits close</p><h1>Safe &amp; sound</h1><p class="subheading">Notes and small files are encrypted on this device before they’re stored.</p></div><span class="local-tag">Encrypted here</span></div>
+        <div class="secure-banner"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.5-2.5 6.4-6 7.9-3.5-1.5-6-4.4-6-7.9V5l6-2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.3 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>No passwords for other sites.</strong><br>Store non-sensitive notes and documents, but never save bank details, recovery phrases, or other website passwords in this prototype. Keep your Vigi recovery key somewhere private and offline.</div></div>
+        <div class="two-column" style="margin-top:16px">
+          <form class="card journal-editor" id="docForm"><div class="panel-head"><span class="panel-title">Tuck a file away</span><span class="local-tag">Up to 1 MB</span></div><div class="field" style="margin:0"><label for="docFile">Choose a document</label><input id="docFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.csv,.md" style="padding:10px;font-size:10px"></div><p class="chat-footnote">Small files only; storage space depends on your browser. The browser may keep a local copy. Don’t use this as your only backup.</p><button class="primary" type="submit">Save encrypted file</button></form>
+          <aside class="side-column"><div class="card panel"><div class="panel-head"><span class="panel-title">A backup, just in case</span></div><p class="chat-footnote" style="margin:0 0 12px">Download a password-encrypted copy you can keep offline. You’ll need your Vigi password to import it.</p><button class="secondary full" data-export>Download encrypted backup</button><div style="height:8px"></div><label class="secondary full" style="cursor:pointer"><input id="backupFile" type="file" accept=".vigi-backup,application/json" style="display:none">Import encrypted backup</label><p class="chat-footnote" style="margin-top:9px">Import replaces this device’s saved Vigi data.</p></div></aside>
+        </div>
+        <div class="split-heading">Stored on this device</div><div class="doc-list" id="docList"></div>
+        <div class="split-heading">Recently removed <span id="trashCount"></span></div><div class="trash-list" id="trashList"></div>
       </section>
     </main>
     <nav class="mobile-nav" aria-label="Quick navigation">
       <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
       <button class="nav-item" data-view="social"><span class="nav-icon">◎</span>Social</button>
-      <button class="nav-item" data-view="assistant"><span class="nav-icon">✦</span>Search</button>
+      <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Search</button>
       <button class="nav-item" data-view="business"><span class="nav-icon">▣</span>Business</button>
-      <button class="nav-item" data-view="vault"><span class="nav-icon">♙</span>Security</button>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
     </nav>
   </div>
   <button class="floating-tool" id="notificationButton" type="button" aria-label="Notifications" title="Notifications">♧</button>
