@@ -6,7 +6,7 @@
   const FORMAT = "vigi-encrypted-backup";
   const MAX_FILE_BYTES = 1024 * 1024;
   const DAILY_ASSISTANT_LIMIT = Infinity;
-  const DAILY_BUSINESS_LIMIT = Infinity;
+  const DAILY_BUSINESS_LIMIT = 3;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const $ = id => document.getElementById(id);
@@ -20,7 +20,7 @@
   let installPrompt = null;
   const THEME_KEY = "vigi.theme.v1";
   function applyTheme(theme) {
-    const selected = theme === "light" ? "light" : "dark";
+    const selected = "light";
     document.documentElement.dataset.theme = selected;
     localStorage.setItem(THEME_KEY, selected);
     const toggle = $("themeToggle");
@@ -29,7 +29,7 @@
       toggle.setAttribute("aria-pressed", selected === "dark" ? "true" : "false");
     }
   }
-  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+  applyTheme("light");
 
 
   const emptyData = () => ({
@@ -162,7 +162,7 @@
     const savedAccount = localStorage.getItem(ACCOUNT_KEY);
     if (authMode === "recovery") {
       authCard.innerHTML = `
-        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.svg?v=20270101a" alt="VIGI"></div>
         <h1>Find your way back.</h1>
         <p>Use your 64-character recovery key to unlock your local account and set a new password.</p>
         <form id="recoveryForm">
@@ -180,7 +180,7 @@
 
     if (authMode === "recovery-confirm") {
       authCard.innerHTML = `
-        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.svg?v=20270101a" alt="VIGI"></div>
         <h1>One little key to keep.</h1>
         <p>This is your only recovery key. Save it somewhere private and offline. Anyone with it can unlock this Vigi account.</p>
         <div class="recovery-key" id="recoveryKeyText">${escapeHtml(pendingRecoveryKey || "")}</div>
@@ -198,7 +198,7 @@
     if (!savedAccount || authMode === "setup") {
       authMode = "setup";
       authCard.innerHTML = `
-        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
+        <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.svg?v=20270101a" alt="VIGI"></div>
         <h1>Make a little space.</h1>
         <p>Create your private Vigi on this device. Your password protects your diary, notes and files.</p>
         <form id="setupForm">
@@ -215,7 +215,7 @@
 
     const profile = JSON.parse(savedAccount);
     authCard.innerHTML = `
-      <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.png" alt="VIGI"></div>
+      <div class="logo"><img class="vigi-brand-logo" src="vigi-logo.svg?v=20270101a" alt="VIGI"></div>
       <h1>Welcome back${profile.name ? `, ${escapeHtml(profile.name)}` : ""}.</h1>
       <p>Your private little space is right where you left it.</p>
       <form id="loginForm">
@@ -378,10 +378,15 @@
   }
 
   function showView(name) {
-    document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${name}`));
+    const actualView = name === "chats" ? "social" : name === "profile" ? "settings" : name;
+    document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${actualView}`));
     document.querySelectorAll("[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === name));
-    const labels = { home: "Your VIGI space", assistant: "Your VIGI AI workspace", search: "Find VIGI users", settings: "Settings and safety", social: "Your VIGI community", business: "Your business workspace", diary: "A page that’s just for you", vault: "Keep the important bits close" };
+    const labels = { home: "Your VIGI space", assistant: "Your VIGI AI workspace", search: "Search VIGI", settings: "Your profile", profile: "Your profile", chats: "Your chats", social: "Your VIGI community", business: "Your business workspace", diary: "A page that’s just for you", vault: "Keep the important bits close" };
     $("todayGreeting").textContent = labels[name] || labels.home;
+    if (name === "chats") {
+      const chatTab = document.querySelector('[data-social-tab="chats"]');
+      if (chatTab) chatTab.click();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -628,7 +633,7 @@ function renderSocialExtras() {
   }
 
   function openView(viewName) {
-    if (!["home", "assistant", "social", "business", "diary", "vault", "settings"].includes(viewName)) return;
+    if (!["home", "assistant", "social", "chats", "search", "business", "diary", "vault", "settings", "profile"].includes(viewName)) return;
     navigateTo(viewName);
   }
 
@@ -947,9 +952,6 @@ $("chatForm").addEventListener("submit", async event => {
     reader.readAsDataURL(file); event.target.value = "";
   });
 
-  $("themeToggle")?.addEventListener("click", () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-  });
 
   document.addEventListener("click", async event => {
     const tab = event.target.closest("[data-social-tab]");
@@ -1007,7 +1009,6 @@ $("chatForm").addEventListener("submit", async event => {
   $("blockedButton")?.addEventListener("click", () => toast((data.blocked || []).length ? `Blocked users: ${data.blocked.join(", ")}` : "No users are blocked on this device. Cloud blocking needs the social backend."));
 
   document.addEventListener("click", event => { const share=event.target.closest("[data-share-business]"); if(!share)return; const r=(data.businessRecords||[]).find(x=>x.id===share.dataset.shareBusiness); if(r){const msg=`VIGI ${r.type}\nParty: ${r.party}\nDetails: ${r.details}`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener");} });
-  $("profileTopButton")?.addEventListener("click", () => navigateTo("settings"));
   $("userSearchButton")?.addEventListener("click", () => {
     const q=$("userSearchInput").value.trim();
     $("userSearchResult").textContent=q ? `Searching for @${q} requires the secure VIGI user directory. It is not connected in this local-first build.` : "Enter a username first.";

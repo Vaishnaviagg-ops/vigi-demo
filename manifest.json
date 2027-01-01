@@ -3,11 +3,11 @@
   "short_name": "VIGI",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#08090b",
-  "theme_color": "#08090b",
+  "background_color": "#f5faf9",
+  "theme_color": "#159b91",
   "icons": [
     {
-      "src": "vigi-icon.png?v=20261230b",
+      "src": "vigi-icon.png?v=20270101a",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

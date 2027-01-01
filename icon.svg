@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <image href="vigi-icon.png" width="512" height="512" preserveAspectRatio="xMidYMid meet"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#f5faf9"/><path d="M72 112 C143 38 256 45 306 113 C338 157 355 207 371 250 C395 196 432 150 480 130 C416 157 370 219 339 276 C318 315 297 358 279 410 C254 348 227 280 186 228 C153 187 116 151 72 112Z" fill="none" stroke="#159b91" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M153 177 L268 355 L338 276 L407 187" fill="none" stroke="#087e77" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/></svg>
